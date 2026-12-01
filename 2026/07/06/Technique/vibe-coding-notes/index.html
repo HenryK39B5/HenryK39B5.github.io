@@ -50,11 +50,11 @@
 <meta property="og:title" content="vibe coding 笔记：资料、方法和一些实践感受">
 <meta property="og:url" content="https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/index.html">
 <meta property="og:site_name" content="Henry&#39;s Cabin">
-<meta property="og:description" content="这篇文章是一份笔记。 我想整理一下这段时间接触 vibe coding 时看过的资料，以及在实际用 AI 做项目时形成的一些感受。这里面有些资料我看过大部分，有些只是读过一部分，还有一些更像以后可以回头查的入口。 “vibe coding” 这个词，可以追溯到 Andrej Karpathy 在 2025 年 2 月的一条 X 帖子。它最初带有一点玩笑和夸张的意味：开发者主要用自然语言和 AI 工">
+<meta property="og:description" content="“vibe coding” 这个词源自 Andrej Karpathy 在 2025 年 2 月的一条 X 帖子。它最初带点夸张和玩笑的意味：人只管用自然语言提需求、看运行结果、让 AI 接着改，几乎不怎么看代码。后来这个词逐渐泛化，常用来指借助 AI 从一个具体想法出发，把网页、脚本或小工具一步步做出来的开发方式。 AI 确实把“写出能跑的代码”的门槛降到了很低。但实际做过几个项目之后，很快会发">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
 <meta property="article:published_time" content="2026-07-06T08:58:56.000Z">
-<meta property="article:modified_time" content="2026-08-22T13:27:59.343Z">
+<meta property="article:modified_time" content="2026-12-01T09:02:00.000Z">
 <meta property="article:author" content="Henry">
 <meta property="article:tag" content="vibe-coding">
 <meta property="article:tag" content="AI 工具">
@@ -1771,7 +1771,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     debug: "env",
     cdn: {"js":{"app":"/js/app.7a2c825e.js","parallax":"/js/plugins/parallax.8bf0ab10.js","rightMenu":"/js/plugins/rightMenu.d9437285.js","rightMenus":"/js/plugins/rightMenus.80d861b1.js","sites":"/js/plugins/tags/sites.76bf19b8.js","friends":"/js/plugins/tags/friends.f372da57.js","contributors":"/js/plugins/tags/contributors.aec80453.js","search":"/js/search/hexo.85946653.js"},"css":{"style":"/css/style.3b1ca89f.css"}},
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1796114220713),
+    lastupdate: new Date(1796116963537),
     sidebar: {
       for_page: ["blogger","category","tagcloud","webinfo","lastupdate"],
       for_post: ["category","tagcloud","toc"],
@@ -2628,13 +2628,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   <div class="new-meta-item wordcount">
     <a class='notlink'>
       <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
-      <p>字数：4.9k 字</p>
+      <p>字数：3k 字</p>
     </a>
   </div>
   <div class="new-meta-item readtime">
     <a class='notlink'>
       <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
-      <p>时长：16 分钟</p>
+      <p>时长：10 分钟</p>
     </a>
   </div>
 
@@ -2651,121 +2651,60 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
   <div id="layoutHelper-page-plugins"></div>
   <div id="post-body" itemprop="articleBody">
-    <p>这篇文章是一份笔记。</p>
-<p>我想整理一下这段时间接触 vibe coding 时看过的资料，以及在实际用 AI 做项目时形成的一些感受。这里面有些资料我看过大部分，有些只是读过一部分，还有一些更像以后可以回头查的入口。</p>
-<p>“vibe coding” 这个词，可以追溯到 Andrej Karpathy 在 2025 年 2 月的一条 X 帖子。它最初带有一点玩笑和夸张的意味：开发者主要用自然语言和 AI 工具互动，让模型生成、修改和解释代码，自己更多是在描述需求、运行结果、继续调整。</p>
-<p>后来这个词被用得越来越宽。有人用它指快速做原型，有人用它指 AI 辅助编程，也有人用它批评那种“不太看代码、只管让 AI 往前写”的开发方式。</p>
-<p>对我而言，vibe coding 更像是从一个具体想法出发，借助 AI 把产品、网页、脚本或工具一点点做出来的过程。做的过程中，遇到哪里不懂，就回头补哪里的知识。</p>
-<p>目前我的感受是，vibe coding 确实降低了写代码的门槛。但如果想把一个项目比较稳定地推进下去，还是需要一点计算机常识、软件开发常识，以及和 AI 协作时的阅读、表达和任务把控能力。</p>
-<h2 id="不用等到学完再开始"><a href="#不用等到学完再开始" class="headerlink" title="不用等到学完再开始"></a>不用等到学完再开始</h2><p>如果已经有一个具体需求，可以先尝试做起来。刚开始不必把准备工作想得太重。</p>
-<p>如果一定要先学完 Python、数据结构、算法、计算机网络、数据库、前端、后端、软件工程，再开始尝试做一个小项目，很容易陷入完美主义。</p>
-<p>可以先建立一点全貌感，然后开始做一个真实但可控的需求。做的过程中遇到问题，再回头补相关知识。</p>
-<p>这种问题导向的学习有一个好处：每次补知识都有明确目的。比如接口请求失败时去理解 HTTP 和后端路由，数据存不下来时去理解数据库和 ORM，页面状态混乱时去理解前端状态管理。这样学到的东西会更容易和项目经验连在一起。</p>
-<p>当然，这不代表基础知识不重要。只是对刚开始的人来说，基础知识不一定要以“学完整套体系”的方式出现。先知道系统大概长什么样，再在实践里慢慢补，压力会小一些。</p>
-<h2 id="先建立一点计算机的全貌感"><a href="#先建立一点计算机的全貌感" class="headerlink" title="先建立一点计算机的全貌感"></a>先建立一点计算机的全貌感</h2><p>如果此前对计算机科学缺少整体认识，我很推荐先看 <a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo">Crash Course: Computer Science</a>。B 站也有带中文字幕的版本：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1EW411u7th/">【计算机科学速成课】Crash Course Computer Science</a>。</p>
-<p>这个系列的好处是讲得很清楚，节奏也快。它不会教你写出一个完整项目，但能帮你知道计算机系统大概是怎么组织起来的：从电路、逻辑门、CPU、内存，到操作系统、网络、数据、加密、人工智能。</p>
-<p>我很喜欢它里面那句口号：Computers are not magic.</p>
-<p>这句话对入门 vibe coding 也有用。很多报错第一次看都很吓人，但它们通常不是凭空出现的。可能是依赖没装好，路径不对，接口没返回，数据库连接失败，前端没有正确处理数据，或者部署环境和本地环境不一致。</p>
-<p>有一点全貌感之后，和 AI 沟通时也会更容易说到点上。比如少说一句“它坏了，帮我修”，多补一句“这个错误可能发生在数据库连接或接口返回阶段，请先帮我定位原因”。</p>
-<p>说得不一定准，但已经比完全没有方向好很多。</p>
-<h2 id="补一点软件开发常识"><a href="#补一点软件开发常识" class="headerlink" title="补一点软件开发常识"></a>补一点软件开发常识</h2><p>vibe coding 做项目时，经常要处理软件系统的基本组成。</p>
-<p>一个看起来简单的网页应用，背后可能会有这些部分：</p>
+    <p>“vibe coding” 这个词源自 Andrej Karpathy 在 2025 年 2 月的一条 X 帖子。它最初带点夸张和玩笑的意味：人只管用自然语言提需求、看运行结果、让 AI 接着改，几乎不怎么看代码。后来这个词逐渐泛化，常用来指借助 AI 从一个具体想法出发，把网页、脚本或小工具一步步做出来的开发方式。</p>
+<p>AI 确实把“写出能跑的代码”的门槛降到了很低。但实际做过几个项目之后，很快会发现真正的难点转移了：<strong>代码产出得越快，项目越容易在后半程失控。</strong> 语法和 API 都可以交给模型，真正决定一个项目能不能稳住、以后还敢不敢改的，反而是计算机常识、协作节奏，以及对“认知债”和“意图债”的控制。</p>
+<p>这篇文章整理了我实践 vibe coding 时沉淀下来的方法、踩坑后的判断，以及一份按需取用的参考资料地图。</p>
+<h2 id="先有全貌，再边做边补"><a href="#先有全貌，再边做边补" class="headerlink" title="先有全貌，再边做边补"></a>先有全貌，再边做边补</h2><p>很多人卡在第一步，是因为习惯了“先把前置知识学完再动手”。如果非要啃完 Python、数据结构、计算机网络、数据库和前后端框架再开始做一个小工具，大概率会直接劝退。</p>
+<p>更务实的做法是带着一个具体、可控的需求直接开工，遇到卡点再去补对应的知识。比如接口请求失败时顺手搞懂 HTTP 状态码和路由，数据存不下来时再去理解数据库和 ORM。问题导向的学习有一个明显好处：每次补进来的概念，都能立刻挂在真实的项目经验上。</p>
+<p>不过，“不用学完再开始”不等于完全两眼一抹黑。动手之前，最好先建立两点最小限度的全貌感：</p>
 <ul>
-<li>前端：用户看到和操作的界面；</li>
-<li>后端：处理业务逻辑、数据读写、鉴权和接口；</li>
-<li>数据库：保存结构化数据；</li>
-<li>API：不同模块、服务或工具之间沟通的接口；</li>
-<li>网络请求：浏览器、服务器、第三方服务之间如何传递数据；</li>
-<li>部署：让项目从本地运行变成别人也能访问的状态。</li>
+<li><strong>理解计算机是怎么组织起来的</strong>：推荐先刷一遍 <a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo">Crash Course: Computer Science</a>（B 站有<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1EW411u7th/">中文字幕版</a>）。它不会教你写项目，但能帮你把电路、CPU、内存、操作系统和网络串成一张图。里面有句口号很受用：<strong>Computers are not magic.</strong> 报错不是凭空冒出来的，背后一定对应着依赖、路径、接口或环境的某个具体环节。</li>
+<li><strong>知道一个软件产品大概分哪几层</strong>：一个常见应用通常包含前端（用户界面）、后端（业务逻辑与鉴权）、数据库（持久化存储）、API（模块与服务间的接口）以及部署（让项目在公网或目标环境跑起来）。</li>
 </ul>
-<p>刚开始不需要把每一块都学深。先知道这些词大概指什么、在项目里负责什么，就已经很有帮助。</p>
-<p>这和做行业研究有点像。研究一个陌生行业时，不一定要先成为那个领域的博士，但需要通过科普视频、报告和公开资料快速建立基本框架。vibe coding 也是类似的：你不一定要马上成为前后端工程师，但最好知道一个软件产品大概有哪些层次。</p>
-<p>知道层次以后，遇到问题时就不会完全乱找。页面显示不对，先看前端；数据没保存，看看后端和数据库；本地能跑、线上不能跑，再去查部署和环境变量。</p>
-<h2 id="和-AI-协作时，先把流程走清楚"><a href="#和-AI-协作时，先把流程走清楚" class="headerlink" title="和 AI 协作时，先把流程走清楚"></a>和 AI 协作时，先把流程走清楚</h2><p>具体到 vibe coding 的实践教程，我会更推荐看 <a target="_blank" rel="noopener" href="https://www.vibevibe.cn/Advanced/">VibeVibe 进阶篇</a>。</p>
-<p>这个页面的内容比单纯的入门介绍更像一份结构清楚的说明书。它从想法到产品，覆盖环境搭建、AI 使用、需求到文档、开发知识、数据、前后端连接、测试、公网访问、Git、CI&#x2F;CD、域名和部署等内容。</p>
-<p>如果有时间，可以按顺序看一遍。如果只是某个地方卡住了，也可以把它当成字典，需要的时候回去查对应部分。</p>
-<p>我觉得 vibe coding 里很容易被忽略的一点是：结果好不好，很多时候取决于整个协作流程是否清楚，而不只取决于某一句 prompt 写得多漂亮。</p>
-<p>比如，先让 AI 解释方案，再让它写代码。很多问题不适合一上来就生成完整实现。先让模型说明它准备怎么做、会改哪些文件、哪些地方有风险，用户才有机会在方向错得太远之前拦一下。</p>
-<p>再比如，把模糊想法拆成可执行需求。“我想做一个好看的页面”太宽泛，“页面顶部需要一个筛选区，下面是表格，表格支持按日期排序和关键词搜索”就更容易落地。</p>
-<p>还比如，尽量分步骤修改。大范围重写很容易引入新问题。对稍微复杂的项目，逐步推进、每一步检查，会稳一些。</p>
-<p>这些听起来都不神奇，但很实用。AI 可以很快写代码，人需要让这件事不要跑偏。</p>
-<p>还有一个我后来觉得很有用的小习惯：完成一段开发任务后，做一次收尾。</p>
-<p>比如让 AI 总结这次改了什么、当前项目进度到哪里、有哪些已知问题、下一步应该看哪些文件，然后把其中稳定的信息写进项目里的 <code>README.md</code>、<code>SPEC.md</code>、<code>TODO.md</code> 或类似文档。</p>
-<p>对话会越滚越长，项目文件才是之后继续工作的参照。文档不用写得很正式，但要尽量和项目实际状态对齐。否则过几天再回来，容易只剩下一堆代码和一段找不回上下文的聊天记录。</p>
-<h2 id="模型能力也是项目成本的一部分"><a href="#模型能力也是项目成本的一部分" class="headerlink" title="模型能力也是项目成本的一部分"></a>模型能力也是项目成本的一部分</h2><p>这篇文章不进行具体 AI 编程工具横评。工具会变化，模型会更新，价格和访问条件也会变化。我更想记录的是另一个感受：模型能力本身就是项目成本的一部分。</p>
-<p>在预算和使用条件允许的范围内，我会尽量使用自己能稳定获得的先进模型。更强的模型带来的收益，不只是回答更流畅，也包括更好的结构设计、更少的返工、更低的沟通损耗，以及更小的项目失控概率。</p>
-<p>人的时间和注意力往往比模型调用次数更稀缺。</p>
-<p>一个能力不足的模型，可能在项目早期就给出不清晰的结构设计，让代码逐渐变得难以维护。后面再修补这些决策，会消耗大量时间：解释上下文、定位问题、修前面的改动、再修新引入的问题。</p>
-<p>这些心力本来可以用在更有价值的判断上：产品到底要做什么，功能是否真的必要，当前项目是否值得继续推进。</p>
-<p>所以我现在看模型成本，不只看订阅费或调用费，也会看它是否减少返工，是否降低沟通负担，是否让项目保持在一个可理解、可迭代的状态里。</p>
-<p>这也不意味着任何时候都要用最贵的模型。比较实际的做法是：在自己能接受的成本范围内，关键设计、复杂重构和棘手排错尽量交给能力更强的模型。</p>
-<h2 id="软件工程意识：让项目保持可理解"><a href="#软件工程意识：让项目保持可理解" class="headerlink" title="软件工程意识：让项目保持可理解"></a>软件工程意识：让项目保持可理解</h2><p>很多人学编程时会先关注语法：变量怎么写，函数怎么写，循环怎么写。这当然有用。但在 vibe coding 里，AI 已经能帮你写出大量语法正确的代码。</p>
-<p>项目变累，往往是在后面。</p>
-<p>一开始所有东西写在一起也能跑。功能增加之后，文件越来越长，命名越来越混乱，不同模块互相牵连，改一个地方影响另一个地方。到最后，项目还能用，但每次修改都很费劲。</p>
-<p>这时候，软件工程意识会派上用场。</p>
-<p>这里说的软件工程意识，不等于读了几本书以后就能亲手把项目结构优化得很好。至少对我来说不是这样。我现在即使了解了一些原则，也没有能力完全靠自己手动完成复杂重构。</p>
-<p>它的作用更像一种提醒：当项目开始变乱时，我能更早意识到有些地方需要停下来整理。比如文件太长、职责不清、重复逻辑变多、AI 每次修复都会牵连出新问题，这些都是信号。</p>
-<p>具体的优化工作，很多时候还是可以交给 AI。用户需要做的是把这个任务明确提出来：请检查当前模块边界，拆分过长文件，整理重复逻辑，补充必要注释，增加测试，更新文档。</p>
-<p>AI 很擅长生成代码，但它不一定会主动替你维护项目长期结构。人要在合适的时候提醒它：先别继续加功能，先把现在的东西理顺。</p>
-<h3 id="不只是技术债：还有理解和意图"><a href="#不只是技术债：还有理解和意图" class="headerlink" title="不只是技术债：还有理解和意图"></a>不只是技术债：还有理解和意图</h3><p>最近我看到一篇很有启发的论文：Margaret-Anne Storey 的 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.22106">From Technical Debt to Cognitive and Intent Debt: Rethinking Software Health in the Age of AI</a>。</p>
-<p>这篇论文给了我一个很有用的词表。AI 时代的软件健康，可能不能只看传统的 technical debt（技术债），还要看 cognitive debt（认知债）和 intent debt（意图债）。</p>
-<p>我现在大概这样理解：</p>
+<p>有了这两层底子，和 AI 沟通时就能从“它坏了，帮我修”变成“页面没拿到数据，可能是后端接口或数据库连接出了问题，先帮我排查这两块”。哪怕猜得不完全准，排查范围也已经缩小了一大半。</p>
+<h2 id="稳住协作节奏：别让-AI-顺着模糊需求乱跑"><a href="#稳住协作节奏：别让-AI-顺着模糊需求乱跑" class="headerlink" title="稳住协作节奏：别让 AI 顺着模糊需求乱跑"></a>稳住协作节奏：别让 AI 顺着模糊需求乱跑</h2><p>使用 AI 写项目时，最终效果好不好，往往不取决于某一句 prompt 写得多精妙，而取决于整个协作流程是否可控。</p>
+<h3 id="先对齐方案，再动手写代码"><a href="#先对齐方案，再动手写代码" class="headerlink" title="先对齐方案，再动手写代码"></a>先对齐方案，再动手写代码</h3><p>面对稍微复杂一点的功能，不要一上来就让模型直接生成全套代码。先让它说明准备怎么做、会改动哪些文件、依赖什么前提、可能有什么风险。在它落笔之前把跑偏的方向拦住，比改完十几个文件后再去返工省事得多。</p>
+<h3 id="把模糊直觉翻译成可验收的描述"><a href="#把模糊直觉翻译成可验收的描述" class="headerlink" title="把模糊直觉翻译成可验收的描述"></a>把模糊直觉翻译成可验收的描述</h3><p>“做得高级一点”“帮我优化一下页面”这类说法只能当开场白，不能当执行指令。交付给 AI 的需求需要落到目标、输入输出、约束条件和验收标准上。</p>
+<p>与其说“帮我做一个数据页面”，不如说：“做一个展示交易记录的页面，顶部有日期筛选和关键词搜索，中间是表格，显示日期、资产名称、金额和状态，默认按日期倒序排列，数据为空时给出提示。”写得越具体，验收时越不需要靠猜。</p>
+<h3 id="小步推进，管住功能蔓延"><a href="#小步推进，管住功能蔓延" class="headerlink" title="小步推进，管住功能蔓延"></a>小步推进，管住功能蔓延</h3><p>AI 非常擅长顺着你的想法继续往外扩：今天加个搜索，明天加个登录，后天再补一个仪表盘和导出功能。每一个需求单独看都合理，叠在一起却会让项目复杂度迅速超过当前阶段的承载能力。</p>
+<p>人是整个项目里唯一负责踩刹车的人。推进时尽量拆成小步骤，每改完一小块就跑通验证，不要动辄让 AI 大范围重写。更重要的是，要学会在合适的时候喊停：决定哪些功能暂时不做，什么时候先停下来清理代码，而不是无止境地往上叠新特性。</p>
+<h2 id="警惕比技术债更隐蔽的“认知债”与“意图债”"><a href="#警惕比技术债更隐蔽的“认知债”与“意图债”" class="headerlink" title="警惕比技术债更隐蔽的“认知债”与“意图债”"></a>警惕比技术债更隐蔽的“认知债”与“意图债”</h2><p>项目刚开始时，把所有逻辑写进一个文件也能跑。等文件越来越长、模块互相牵连，每次让 AI 修一个 Bug 都会牵出两个新问题，项目就进入了“能用，但谁也不敢动”的状态。</p>
+<p>过去大家习惯把这归结为“技术债”——代码结构乱、耦合重、缺少测试。但在看了一篇 Margaret-Anne Storey 的论文 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.22106">From Technical Debt to Cognitive and Intent Debt: Rethinking Software Health in the Age of AI</a> 之后，我发现 AI 时代更需要警惕另外两种债：</p>
 <ul>
-<li>技术债：代码结构、依赖、测试、可维护性上的问题；</li>
-<li>认知债：人对系统的理解没有跟上代码增长，越来越不敢改；</li>
-<li>意图债：当初为什么这样设计、目标和约束是什么，没有被记录下来。</li>
+<li><strong>认知债（Cognitive Debt）</strong>：AI 生成代码的速度，远远超过了人脑建立心智模型的速度。项目确实能跑，但你已经说不清它是怎么跑起来的，也不知道下次要改某处逻辑该先打开哪个文件。</li>
+<li><strong>意图债（Intent Debt）</strong>：当初为什么要这样设计、优先优化什么指标、哪些边界条件绝对不能破、哪些功能是刻意舍弃的，这些“背景意图”没有被记录下来。LLM 很擅长补全代码，但它不知道你没写出来的约束，结果往往是给出一个技术上完全说得通、但业务方向已经偏掉的方案。</li>
 </ul>
-<p>这个框架很适合解释 vibe coding 里的一个常见体验：AI 很快搭出了一个能跑的东西，但过一段时间再改，自己也不太敢动。</p>
-<p>这未必只是代码写得不好。也可能是代码产出的速度超过了自己形成心智模型的速度。项目能运行，但人已经说不清它为什么这样运行，也不知道下一次要改应该先看哪里。</p>
-<p>意图债对 AI 协作尤其关键。LLM 很擅长补全实现，但它并不天然知道这个功能优先优化什么，不能违反哪些约束，哪些边界情况必须保留，以及某个设计背后的历史原因。</p>
-<p>很多时候，AI 给出的方案在技术上说得通，但方向已经偏了。问题可能出在意图参照不足：它不知道这个项目原本要优先满足什么。</p>
-<p>所以，我觉得可以给个人 vibe coding 加几个小习惯：</p>
+<p>要压住这两种债，并不需要多么沉重的工程规范，在个人项目里养成三个轻量习惯就很管用：</p>
+<ol>
+<li><strong>开写前留一份极短的 Intent Note</strong>：用几句话写清楚要解决什么问题、给谁用、什么算做成、有哪些硬性约束和明确不做的事项。</li>
+<li><strong>阶段收尾，把上下文落盘</strong>：每完成一段开发任务，让 AI 总结这次改了什么、当前进度和已知问题，把稳定的结论写进 <code>README.md</code>、<code>SPEC.md</code> 或 <code>TODO.md</code>。聊天记录会越滚越长，最后真正能帮未来的自己和下一个 AI 会话接上头的，只有项目目录里的文档。</li>
+<li><strong>别把 AI 写的文档当成自己的理解</strong>：现在很容易在项目里生成一堆看起来很规范的说明文件，让人产生“我已经掌握了这个系统”的错觉。每做完一个模块，最好自己过一遍核心逻辑：它现在干了什么？为什么这样写？下次要改先看哪几个文件？</li>
+</ol>
+<p>至于具体的结构重构——比如拆分过长文件、抽离重复逻辑、补齐单元测试——完全可以交给 AI 去执行。人需要具备的不是亲手重构复杂代码的硬实力，而是<strong>软件工程的嗅觉</strong>：当感知到项目开始变乱、修改阻力变大时，及时把“停下来整理结构”作为一项明确任务派发给 AI。</p>
+<h2 id="模型能力也是项目成本的一部分"><a href="#模型能力也是项目成本的一部分" class="headerlink" title="模型能力也是项目成本的一部分"></a>模型能力也是项目成本的一部分</h2><p>很多人挑选 AI 编程工具时，会习惯先比较订阅费或 API 单价。但在实际做项目时，<strong>模型能力本身就是项目成本的一部分，而且人的时间和注意力比 Token 贵得多。</strong></p>
+<p>一个能力不足的模型，可能在项目早期就给出结构混乱的设计。当时看起来省了几块钱调用费，但到了中后期，你需要花大量精力反复解释上下文、定位莫名其妙的回归 Bug、修补它前一次改动留下的烂摊子。这些心力本来应该花在“产品到底要做什么”“这个功能值不值得留”这些更有价值的判断上。</p>
+<p>这并不是说所有小脚本都要用最贵的模型。更实际的分工策略是：<strong>在预算允许的范围内，把架构设计、复杂重构和棘手排错这类“高杠杆环节”交给手头能稳定获得的顶级模型</strong>；常规的样式微调或简单补全再做降级。把钱花在减少返工和降低项目失控概率上，通常是划算的。</p>
+<h2 id="读、写、控：比语法更值钱的基本功"><a href="#读、写、控：比语法更值钱的基本功" class="headerlink" title="读、写、控：比语法更值钱的基本功"></a>读、写、控：比语法更值钱的基本功</h2><p>把目光从具体的工具和技巧抽出来看，vibe coding 表面上是在写代码，实际上极其考验三种非编程能力：</p>
 <ul>
-<li>开始前写一个很短的 intent note：要解决什么问题，用户是谁，什么算成功，有哪些约束，哪些暂时不做；</li>
-<li>让 AI 先写计划和结构，再写代码；</li>
-<li>每做完一个功能，问自己三个问题：它现在做了什么？为什么这样做？下次要改，应该先看哪几处？</li>
+<li><strong>阅读</strong>：读 AI 的修改计划、Diff 记录、报错堆栈和第三方库文档。很多隐患模型其实在文字说明里已经暴露了——比如它前面答应保留某个接口，后面改代码时却顺手删掉了；或者说好只调样式，结果顺便改了数据结构。认真读输出，能提前拦住大半低级事故。</li>
+<li><strong>表达</strong>：把脑子里的直觉，准确翻译成没有歧义的规则、边界和验收条件。</li>
+<li><strong>任务把控</strong>：决定优先级，控制需求范围，在“继续加功能”和“停下来整理结构”之间做取舍。</li>
 </ul>
-<p>这些东西不需要做得很正式。它们的作用是给未来的自己和未来的 AI 留一点线索。</p>
-<p>前面说的“做完一段任务后更新项目说明”，也可以放在这里理解。它是在给系统保存一点意图和理解，避免所有上下文都漂在聊天记录里。</p>
-<p>有一种情况尤其值得警惕：项目里有一堆看起来很像文档的东西，让人误以为系统已经被理解了。AI 可以帮忙写解释，但理解本身仍然需要人参与。</p>
-<h2 id="阅读、表达和任务把控"><a href="#阅读、表达和任务把控" class="headerlink" title="阅读、表达和任务把控"></a>阅读、表达和任务把控</h2><p>vibe coding 看起来是在写代码，但很多影响协作质量的能力，并不直接像编程能力。</p>
-<p>第一是阅读。</p>
-<p>你需要读 AI 的计划、解释、报错分析、架构说明和修改记录，也需要读项目文档、README、配置说明和第三方库文档。很多时候，模型已经告诉你它改了什么、为什么改、下一步该验证什么。如果这些内容被跳过，项目就很容易变成“能跑，但我不知道它怎么跑”。</p>
-<p>阅读还包括发现前后矛盾。比如模型前面说要保留某个接口，后面又在代码里把它删掉；前面说只改样式，后面却改了数据结构。这些问题不一定要靠写代码发现，认真读说明就能提前发现一部分。</p>
-<p>第二是表达。</p>
-<p>和 AI 协作时，需求表达越模糊，结果越不可控。“做得高级一点”“帮我优化一下”“这个不好看”都可以作为起点，但不能一直停在这里。要继续往下说目标、约束、输入输出、风格偏好和验收标准。</p>
-<p>比如，与其说“帮我做一个数据页面”，不如说“做一个展示交易数据的页面，顶部有日期筛选和关键词搜索，中间是表格，表格需要显示日期、资产名称、金额和状态，默认按日期倒序排列，数据为空时显示提示”。后一种表达会更容易检查结果。</p>
-<p>第三是任务把控。</p>
-<p>AI 很容易顺着你的要求继续加功能。今天加搜索，明天加登录，后天加仪表盘，再后天加导出和权限。每个需求单独看都合理，但放在一起，项目可能很快超过当前阶段需要的复杂度。</p>
-<p>所以，人需要决定优先级，控制范围，判断什么时候继续，什么时候停下来整理，什么时候应该放弃一个过度复杂的想法。</p>
-<p>这部分能力和写代码不完全是一回事。但在 AI 参与开发以后，它会越来越影响项目质量。</p>
-<h2 id="资料与入口"><a href="#资料与入口" class="headerlink" title="资料与入口"></a>资料与入口</h2><blockquote>
-<p>下面这些资料不用当成必须刷完的课程表。有些我看过大部分，并且确实觉得有帮助；有些只是部分阅读后有启发；还有一些适合作为以后回头查的入口。刚开始时，不必把它们全部学完，知道每类资料解决什么问题就够了。</p>
-</blockquote>
-<h3 id="建立全貌感"><a href="#建立全貌感" class="headerlink" title="建立全貌感"></a>建立全貌感</h3><p><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo">Crash Course: Computer Science</a> &#x2F; <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1EW411u7th/">B 站中文字幕版本</a></p>
-<p>适合先看。它的价值是让人知道计算机系统大概如何工作，降低面对技术概念时的陌生感。</p>
-<p><a target="_blank" rel="noopener" href="https://csdiy.wiki/">CS 自学指南</a> 和 <a target="_blank" rel="noopener" href="https://github.com/PKUFlyingPig/cs-self-learning">cs-self-learning GitHub 仓库</a></p>
-<p>适合作为地图。里面的课程体系很完整，但不建议一上来就把它当成第一阶段任务清单。</p>
-<h3 id="AI-协作开发"><a href="#AI-协作开发" class="headerlink" title="AI 协作开发"></a>AI 协作开发</h3><p><a target="_blank" rel="noopener" href="https://www.vibevibe.cn/Advanced/">VibeVibe 进阶篇</a></p>
-<p>适合作为实践型入口。它的内容覆盖从想法到产品的很多环节，既可以顺着看，也可以在遇到具体问题时回头查对应章节。</p>
-<h3 id="软件工程意识"><a href="#软件工程意识" class="headerlink" title="软件工程意识"></a>软件工程意识</h3><p><a target="_blank" rel="noopener" href="https://book.douban.com/subject/1102259/">《人月神话》</a> &#x2F; <em>The Mythical Man-Month</em><br>作者：Frederick P. Brooks Jr. &#x2F; 弗雷德里克·布鲁克斯。也可以参考这个 <a target="_blank" rel="noopener" href="https://cactus-proj.github.io/The-Mythical-Man-Month-zh/">中文在线阅读版本</a>。</p>
-<p>这本书适合帮助理解软件项目为什么会受到沟通、估算、协作和复杂度的影响。它不直接教人写代码，但会提醒人：软件开发不是把人力和时间简单相加。</p>
-<p><a target="_blank" rel="noopener" href="https://book.douban.com/subject/35006892/">《程序员修炼之道：通向务实的最高境界（第 2 版）》</a> &#x2F; <em>The Pragmatic Programmer</em><br>作者：David Thomas &#x2F; 大卫·托马斯，Andrew Hunt &#x2F; 安德鲁·亨特。</p>
-<p>它更像一本程序员工作方法手册，里面关于务实、自动化、调试、重复劳动、代码质量和长期维护的讨论，对 vibe coding 也有启发。</p>
-<p><a target="_blank" rel="noopener" href="https://book.douban.com/subject/37119755/">《软件设计的哲学》</a> &#x2F; <em>A Philosophy of Software Design</em><br>作者：John Ousterhout &#x2F; 约翰·奥斯特豪特。也可以参考这个 <a target="_blank" rel="noopener" href="https://yingang.github.io/aposd2e-zh/">第二版中文在线阅读版本</a>。</p>
-<p>这本书关注软件复杂度和设计。对 vibe coding 来说，它的价值在于提醒我们：代码生成越快，人越需要关心结构是否清楚、模块是否合理、后续是否容易修改。</p>
-<h2 id="如果现在想开始，可以怎么推进"><a href="#如果现在想开始，可以怎么推进" class="headerlink" title="如果现在想开始，可以怎么推进"></a>如果现在想开始，可以怎么推进</h2><p>不要把 vibe coding 的入门理解成一张必须刷完的课程表。</p>
-<p>可以先建立一点全貌感，再进入一个真实但可控的需求，然后让实践暴露自己需要补的知识。</p>
-<p>比较自然的顺序大概是：</p>
+<p>写代码的能力依然重要，但在 AI 深度参与开发之后，这三项能力直接决定了项目的上限。</p>
+<h2 id="学习与参考资料"><a href="#学习与参考资料" class="headerlink" title="学习与参考资料"></a>学习与参考资料</h2><p>下面这些资料不需要当成必须刷完的课程表。把它们当成按阶段取用的参考地图，遇到对应的问题再回头翻即可。</p>
+<h3 id="建立计算机与系统全貌"><a href="#建立计算机与系统全貌" class="headerlink" title="建立计算机与系统全貌"></a>建立计算机与系统全貌</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo">Crash Course: Computer Science</a> &#x2F; <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1EW411u7th/">B 站中文字幕版</a>：快速理解计算机系统底层是如何协作的，消除对技术名词和报错的陌生感。</li>
+<li><a target="_blank" rel="noopener" href="https://csdiy.wiki/">CS 自学指南</a>（<a target="_blank" rel="noopener" href="https://github.com/PKUFlyingPig/cs-self-learning">GitHub 仓库</a>）：体系极其完整的计算机科学课程地图。不建议一上来就按图索骥，更适合在做出几个项目、确定想系统补强某块底层知识时回来检索。</li>
+</ul>
+<h3 id="AI-协作实战参考"><a href="#AI-协作实战参考" class="headerlink" title="AI 协作实战参考"></a>AI 协作实战参考</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://www.vibevibe.cn/Advanced/">VibeVibe 进阶篇</a>：结构非常清晰的一份实践手册，覆盖了从需求文档、前后端连接、测试到 Git、CI&#x2F;CD、域名和部署的完整链路，适合作为遇到具体环节卡壳时的工具书。</li>
+</ul>
+<h3 id="软件工程与设计意识"><a href="#软件工程与设计意识" class="headerlink" title="软件工程与设计意识"></a>软件工程与设计意识</h3><p>当你的项目不再是一次性脚本，开始需要长期维护和迭代时，这三本书能帮你建立对复杂度和工程秩序的敏感度：</p>
 <ul>
-<li>先理解计算机和软件系统大概由哪些部分组成；</li>
-<li>再补一点前端、后端、数据库、API、部署这些软件开发常识；</li>
-<li>使用 AI 工具时，练习表达需求、拆分任务、阅读输出和验收结果；</li>
-<li>项目稍微变复杂后，回头补软件工程和可维护性相关的内容；</li>
-<li>如果之后想系统深入，再去看更完整的 CS 课程地图。</li>
+<li><a target="_blank" rel="noopener" href="https://book.douban.com/subject/1102259/">《人月神话》</a>（<em>The Mythical Man-Month</em>，Frederick P. Brooks Jr. &#x2F; <a target="_blank" rel="noopener" href="https://cactus-proj.github.io/The-Mythical-Man-Month-zh/">中文在线版</a>）：不教写代码，但能让你理解为什么软件开发受沟通、估算和概念完整性的制约。</li>
+<li><a target="_blank" rel="noopener" href="https://book.douban.com/subject/35006892/">《程序员修炼之道：通向务实的最高境界（第 2 版）》</a>（<em>The Pragmatic Programmer</em>，David Thomas, Andrew Hunt）：一本务实的工作方法手册，里面关于自动化、解耦、正交性和避免重复的讨论，拿来约束 AI 写代码同样适用。</li>
+<li><a target="_blank" rel="noopener" href="https://book.douban.com/subject/37119755/">《软件设计的哲学》</a>（<em>A Philosophy of Software Design</em>，John Ousterhout &#x2F; <a target="_blank" rel="noopener" href="https://yingang.github.io/aposd2e-zh/">第二版中文在线版</a>）：专门讨论如何对抗软件复杂度。代码生成越容易，越需要关注模块边界是否干净、接口是否简单、后续改动是否会牵一发而动全身。</li>
 </ul>
-<p>我觉得 vibe coding 是一个边做边学的过程。先有一点地图，然后开始走；走到哪里看不懂，再回头查资料、问 AI、补概念。</p>
-<p>AI 可以承担很多具体工作，但人还是要知道自己想要什么，也要能在项目逐渐变复杂时，提醒自己停下来理解、整理和校准方向。</p>
 
   </div>
   
@@ -2790,10 +2729,10 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     <div class='new-meta-box'>
       
         
-          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-08-22T21:27:59+08:00">
+          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-01T17:02:00+08:00">
   <a class='notlink'>
     <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
-    <p>更新于：2026年8月22日</p>
+    <p>更新于：2026年12月1日</p>
   </a>
 </div>
 
@@ -2841,8 +2780,8 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       
         <a class='prev' href='/2026/07/16/Tools/my-software-flea-market/'>
           <p class='title'><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>来逛逛我的软件杂货铺：这些年我用过的工具</p>
-          <p class='content'>电脑里总有一些软件，平时几乎感觉不到它们的存在；直到换了一台新电脑、需要处理一批文件，或者某个操作突然变得很麻烦，才会发现它们早已嵌进了自己的习惯里。
-这篇文章就是我的软件杂货铺。里面有每天开机...</p>
+          <p class='content'>电脑里总有那么一批软件，平时几乎感觉不到它们的存在；直到换了一台新电脑、要批量处理一堆文件，或者某个操作突然卡住，才会意识到它们早就嵌进了自己的日常习惯里。
+这篇就是我的软件杂货铺。里面有开机就...</p>
         </a>
       
       
@@ -2989,7 +2928,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 
     <div class='content'>
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8D%E7%94%A8%E7%AD%89%E5%88%B0%E5%AD%A6%E5%AE%8C%E5%86%8D%E5%BC%80%E5%A7%8B"><span class="toc-number">1.</span> <span class="toc-text">不用等到学完再开始</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%BB%BA%E7%AB%8B%E4%B8%80%E7%82%B9%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E5%85%A8%E8%B2%8C%E6%84%9F"><span class="toc-number">2.</span> <span class="toc-text">先建立一点计算机的全貌感</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A1%A5%E4%B8%80%E7%82%B9%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%B8%B8%E8%AF%86"><span class="toc-number">3.</span> <span class="toc-text">补一点软件开发常识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%92%8C-AI-%E5%8D%8F%E4%BD%9C%E6%97%B6%EF%BC%8C%E5%85%88%E6%8A%8A%E6%B5%81%E7%A8%8B%E8%B5%B0%E6%B8%85%E6%A5%9A"><span class="toc-number">4.</span> <span class="toc-text">和 AI 协作时，先把流程走清楚</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E4%B9%9F%E6%98%AF%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9C%AC%E7%9A%84%E4%B8%80%E9%83%A8%E5%88%86"><span class="toc-number">5.</span> <span class="toc-text">模型能力也是项目成本的一部分</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E6%84%8F%E8%AF%86%EF%BC%9A%E8%AE%A9%E9%A1%B9%E7%9B%AE%E4%BF%9D%E6%8C%81%E5%8F%AF%E7%90%86%E8%A7%A3"><span class="toc-number">6.</span> <span class="toc-text">软件工程意识：让项目保持可理解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8D%E5%8F%AA%E6%98%AF%E6%8A%80%E6%9C%AF%E5%80%BA%EF%BC%9A%E8%BF%98%E6%9C%89%E7%90%86%E8%A7%A3%E5%92%8C%E6%84%8F%E5%9B%BE"><span class="toc-number">6.1.</span> <span class="toc-text">不只是技术债：还有理解和意图</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%85%E8%AF%BB%E3%80%81%E8%A1%A8%E8%BE%BE%E5%92%8C%E4%BB%BB%E5%8A%A1%E6%8A%8A%E6%8E%A7"><span class="toc-number">7.</span> <span class="toc-text">阅读、表达和任务把控</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B5%84%E6%96%99%E4%B8%8E%E5%85%A5%E5%8F%A3"><span class="toc-number">8.</span> <span class="toc-text">资料与入口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BB%BA%E7%AB%8B%E5%85%A8%E8%B2%8C%E6%84%9F"><span class="toc-number">8.1.</span> <span class="toc-text">建立全貌感</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-%E5%8D%8F%E4%BD%9C%E5%BC%80%E5%8F%91"><span class="toc-number">8.2.</span> <span class="toc-text">AI 协作开发</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E6%84%8F%E8%AF%86"><span class="toc-number">8.3.</span> <span class="toc-text">软件工程意识</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E7%8E%B0%E5%9C%A8%E6%83%B3%E5%BC%80%E5%A7%8B%EF%BC%8C%E5%8F%AF%E4%BB%A5%E6%80%8E%E4%B9%88%E6%8E%A8%E8%BF%9B"><span class="toc-number">9.</span> <span class="toc-text">如果现在想开始，可以怎么推进</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%9C%89%E5%85%A8%E8%B2%8C%EF%BC%8C%E5%86%8D%E8%BE%B9%E5%81%9A%E8%BE%B9%E8%A1%A5"><span class="toc-number">1.</span> <span class="toc-text">先有全貌，再边做边补</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%B3%E4%BD%8F%E5%8D%8F%E4%BD%9C%E8%8A%82%E5%A5%8F%EF%BC%9A%E5%88%AB%E8%AE%A9-AI-%E9%A1%BA%E7%9D%80%E6%A8%A1%E7%B3%8A%E9%9C%80%E6%B1%82%E4%B9%B1%E8%B7%91"><span class="toc-number">2.</span> <span class="toc-text">稳住协作节奏：别让 AI 顺着模糊需求乱跑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E5%AF%B9%E9%BD%90%E6%96%B9%E6%A1%88%EF%BC%8C%E5%86%8D%E5%8A%A8%E6%89%8B%E5%86%99%E4%BB%A3%E7%A0%81"><span class="toc-number">2.1.</span> <span class="toc-text">先对齐方案，再动手写代码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%8A%E6%A8%A1%E7%B3%8A%E7%9B%B4%E8%A7%89%E7%BF%BB%E8%AF%91%E6%88%90%E5%8F%AF%E9%AA%8C%E6%94%B6%E7%9A%84%E6%8F%8F%E8%BF%B0"><span class="toc-number">2.2.</span> <span class="toc-text">把模糊直觉翻译成可验收的描述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%8F%E6%AD%A5%E6%8E%A8%E8%BF%9B%EF%BC%8C%E7%AE%A1%E4%BD%8F%E5%8A%9F%E8%83%BD%E8%94%93%E5%BB%B6"><span class="toc-number">2.3.</span> <span class="toc-text">小步推进，管住功能蔓延</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AD%A6%E6%83%95%E6%AF%94%E6%8A%80%E6%9C%AF%E5%80%BA%E6%9B%B4%E9%9A%90%E8%94%BD%E7%9A%84%E2%80%9C%E8%AE%A4%E7%9F%A5%E5%80%BA%E2%80%9D%E4%B8%8E%E2%80%9C%E6%84%8F%E5%9B%BE%E5%80%BA%E2%80%9D"><span class="toc-number">3.</span> <span class="toc-text">警惕比技术债更隐蔽的“认知债”与“意图债”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A8%A1%E5%9E%8B%E8%83%BD%E5%8A%9B%E4%B9%9F%E6%98%AF%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9C%AC%E7%9A%84%E4%B8%80%E9%83%A8%E5%88%86"><span class="toc-number">4.</span> <span class="toc-text">模型能力也是项目成本的一部分</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E3%80%81%E5%86%99%E3%80%81%E6%8E%A7%EF%BC%9A%E6%AF%94%E8%AF%AD%E6%B3%95%E6%9B%B4%E5%80%BC%E9%92%B1%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%8A%9F"><span class="toc-number">5.</span> <span class="toc-text">读、写、控：比语法更值钱的基本功</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%A6%E4%B9%A0%E4%B8%8E%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-number">6.</span> <span class="toc-text">学习与参考资料</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BB%BA%E7%AB%8B%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%8E%E7%B3%BB%E7%BB%9F%E5%85%A8%E8%B2%8C"><span class="toc-number">6.1.</span> <span class="toc-text">建立计算机与系统全貌</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AI-%E5%8D%8F%E4%BD%9C%E5%AE%9E%E6%88%98%E5%8F%82%E8%80%83"><span class="toc-number">6.2.</span> <span class="toc-text">AI 协作实战参考</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E6%84%8F%E8%AF%86"><span class="toc-number">6.3.</span> <span class="toc-text">软件工程与设计意识</span></a></li></ol></li></ol>
     </div>
   </section>
 
@@ -3842,7 +3781,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
   <script>
-  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp"];
+  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp"];
   let index = 0;
   let IntervalParallax = null;
 
@@ -4069,7 +4008,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Technique/","name":"Technique"}},{"@type":"ListItem","position":3,"item":{"@id":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/","name":"vibe coding 笔记：资料、方法和一些实践感受"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"vibe coding 笔记：资料、方法和一些实践感受","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/","wordCount":0,"datePublished":"2026-07-06T08:58:56.000Z","dateModified":"2026-08-22T13:27:59.343Z","articleSection":"Technique","keywords":"vibe-coding,AI 工具,编程","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Technique/","name":"Technique"}},{"@type":"ListItem","position":3,"item":{"@id":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/","name":"vibe coding 笔记：资料、方法和一些实践感受"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"vibe coding 笔记：资料、方法和一些实践感受","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://henryk39b5.github.io/2026/07/06/Technique/vibe-coding-notes/","wordCount":0,"datePublished":"2026-07-06T08:58:56.000Z","dateModified":"2026-12-01T09:02:00.000Z","articleSection":"Technique","keywords":"vibe-coding,AI 工具,编程","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
