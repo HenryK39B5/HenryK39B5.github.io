@@ -5,8 +5,8 @@
   <meta name="Volantis" content="5.8.0">
   <meta charset="utf-8">
   <!-- SEO相关 -->
-  <meta name="robots" content="noindex,follow">
-  <link rel="canonical" href="https://henryk39b5.github.io/tags/coding-agent/"/>
+  
+  <link rel="canonical" href="https://henryk39b5.github.io/2026/12/01/tools/ai/deepseek-harness-agent-visibility/"/>
   <!-- 渲染优化 -->
     <meta http-equiv='x-dns-prefetch-control' content='on' />
       <link rel='dns-prefetch' href='https://unpkg.com'>
@@ -42,18 +42,24 @@
 
   <!-- feed -->
   <!-- 页面元数据 -->
-  <title>标签：Coding Agent - Henry's Cabin</title>
-  <meta name="keywords" content="null">
+  <title>DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要 - Henry's Cabin</title>
+  <meta name="keywords" content="AI 工具,Agent Harness,DeepSeek Harness,Context Engineering,null">
   <meta desc name="description" content="Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。 - Henry - Henry's Cabin">
   
-<meta property="og:type" content="website">
-<meta property="og:title" content="Henry&#39;s Cabin">
-<meta property="og:url" content="https://henryk39b5.github.io/tags/Coding-Agent/index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要">
+<meta property="og:url" content="https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/index.html">
 <meta property="og:site_name" content="Henry&#39;s Cabin">
-<meta property="og:description" content="Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。">
+<meta property="og:description" content="我之前一直在终端里用 Pi Agent。后来试 DeepSeek Harness（简称 DSH），最先吸引我的其实只有两样东西：它的图形界面，以及一个叫 dsh-context 的社区插件。 这两样东西解决的都不是“模型够不够聪明”，而是让 Agent 干活之后最常冒出来的两个实际问题：手头同时跑着几个会话时，我该先看哪一个？打开其中一个会话后，我怎么知道这一轮到底往模型里塞了什么？ 只做单轮问答">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+<meta property="article:published_time" content="2026-12-01T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-01T04:16:47.729Z">
 <meta property="article:author" content="Henry">
+<meta property="article:tag" content="AI 工具">
+<meta property="article:tag" content="Agent Harness">
+<meta property="article:tag" content="DeepSeek Harness">
+<meta property="article:tag" content="Context Engineering">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
   <style>
@@ -1766,7 +1772,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     debug: "env",
     cdn: {"js":{"app":"/js/app.7a2c825e.js","parallax":"/js/plugins/parallax.8bf0ab10.js","rightMenu":"/js/plugins/rightMenu.d9437285.js","rightMenus":"/js/plugins/rightMenus.80d861b1.js","sites":"/js/plugins/tags/sites.76bf19b8.js","friends":"/js/plugins/tags/friends.f372da57.js","contributors":"/js/plugins/tags/contributors.aec80453.js","search":"/js/search/hexo.85946653.js"},"css":{"style":"/css/style.3b1ca89f.css"}},
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1790911117440),
+    lastupdate: new Date(1796098824812),
     sidebar: {
       for_page: ["blogger","category","tagcloud","webinfo","lastupdate"],
       for_post: ["category","tagcloud","toc"],
@@ -2485,7 +2491,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   
     
       <!-- see: /layout/_partial/scripts/_ctrl/coverCtrl.ejs -->
-      <div id="half" class='cover-wrapper  search' style="display: ;">
+      <div id="half" class='cover-wrapper post search' style="display: ;">
         
   <div id="parallax-window"></div>
 
@@ -2555,27 +2561,9 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
       <div id="safearea">
         <div class="body-wrapper">
           
-
 <div id="l_main" class=''>
-  
-    
-      
-  <section class="post-list">
-    
-      
-        
-          
-        
-          
-        
-      
-    
-    
-      
-        
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://henryk39b5.github.io/2026/09/10/Tools/AI/pi-agent-diy-design-and-implementation/">
+  <article itemscope itemtype="http://schema.org/Article" class="article post white-box reveal md shadow floatable blur article-type-post" id="post" itemscope itemprop="blogPost">
+  <link itemprop="mainEntityOfPage" href="https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="Henry's Cabin">
   </span>
@@ -2584,201 +2572,233 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     <meta itemprop="description" content="Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。">
   </span>
   
-  
+
+
   
     <span hidden>
       <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
     </span>
   
-  
+  <div class="article-meta" id="top">
     
-    <h2 class="article-title"  itemprop="name headline">
-      <a href="/2026/09/10/Tools/AI/pi-agent-diy-design-and-implementation/"  itemprop="url">
-        打造更顺手的 Pi Agent：我的 DIY 设计与实现
-      </a>
-    </h2>
-  
-  <div class='md article-desc' itemprop="articleBody">
     
-      
-        长时间使用 Agent，很多不顺手都发生在“能不能完成任务”之外。
-我会让 Pi 输出较长的分析和 Markdown 文档，也会同时开着多个 Agent 终端。这时，文字是否适合阅读、哪个会话还在运行、离开电脑后能不能收到提醒，就不再是无关紧要的小细节。
-上一篇《Pi Agent：除了 Agent Loop，其余都交给你》介绍了 Pi 的产品设计。这一篇展示我为日常使用做的选择：阅读界面、状...
-      
+    
+      <h1 class="title" itemprop="name headline">
+        DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要
+      </h1>
+      <div class='new-meta-box'>
+        
+          
+            
+<div class='new-meta-item author' itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <a itemprop="url" class='author' href="/" rel="nofollow">
+    <img itemprop="image" src="https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    <p itemprop="name">Henry</p>
+  </a>
+</div>
+
+          
+        
+          
+            
+  <div class='new-meta-item category'>
+    <i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i>
+    <a class="category-link" href="/categories/Tools/">Tools</a><span class="sep"></span><a class="category-link" href="/categories/Tools/AI/">AI</a>
+    
+      <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+        <a href="/categories/Tools/" itemprop="url"><span itemprop="name">Tools</span></a>
+      </span>
+    
+      <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+        <a href="/categories/Tools/AI/" itemprop="url"><span itemprop="name">AI</span></a>
+      </span>
     
   </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        
-          
-          <a class='avatar' href='/'><img src='https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png'></a>
-          <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-            <meta itemprop="image" content="https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png">
-            <meta itemprop="name" content="Henry">
-            <meta itemprop="url" content="/">
-          </span>
-        
-        <time itemprop="dateCreated datePublished" datetime="2026-09-10T16:45:00+08:00">2026-09-10</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/Tools/">Tools</a><span class="sep"></span><a class="category-link" href="/categories/Tools/AI/">AI</a>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/Tools/" itemprop="url"><span itemprop="name">Tools</span></a>
-            </span>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/Tools/AI/" itemprop="url"><span itemprop="name">AI</span></a>
-            </span>
+
+
           
         
+          
+            <div class="new-meta-item date" itemprop="dateCreated datePublished" datetime="2026-12-01T12:00:00+08:00">
+  <a class='notlink'>
+    <i class="fa-solid fa-calendar-alt fa-fw" aria-hidden="true"></i>
+    <p>发布于：2026年12月1日</p>
+  </a>
+</div>
+
+          
+        
+          
+            
+  <div class="new-meta-item wordcount">
+    <a class='notlink'>
+      <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
+      <p>字数：2.5k 字</p>
+    </a>
+  </div>
+  <div class="new-meta-item readtime">
+    <a class='notlink'>
+      <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
+      <p>时长：8 分钟</p>
+    </a>
+  </div>
+
+
+          
+        
+        <!-- Custom Files topMeta begin-->
+        
+        <!-- Custom Files topMeta end-->
       </div>
+    
+  </div>
+
+
+  <div id="layoutHelper-page-plugins"></div>
+  <div id="post-body" itemprop="articleBody">
+    <p>我之前一直在终端里用 <a href="/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/">Pi Agent</a>。后来试 <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>（简称 DSH），最先吸引我的其实只有两样东西：它的图形界面，以及一个叫 <code>dsh-context</code> 的社区插件。</p>
+<p>这两样东西解决的都不是“模型够不够聪明”，而是让 Agent 干活之后最常冒出来的两个实际问题：手头同时跑着几个会话时，我该先看哪一个？打开其中一个会话后，我怎么知道这一轮到底往模型里塞了什么？</p>
+<p>只做单轮问答时，这两个问题不明显。发出一句话，等回答回来，读完就结束了。但让 Agent 查资料、改代码、跑测试时，一个任务往往会持续好几分钟，中间伴随十几轮文件读取和工具调用，人也会顺手切去干别的事。最后那段总结固然重要，但整个过程中间发生了什么、现在卡在哪一步，同样决定这个工具好不好用。</p>
+<h2 id="DeepSeek-Harness-是什么"><a href="#DeepSeek-Harness-是什么" class="headerlink" title="DeepSeek Harness 是什么"></a>DeepSeek Harness 是什么</h2><p>DSH 是 DeepSeek 开源的 Agent 工具，提供桌面端，也支持 Web 界面。</p>
+<p>名字里的 <em>Harness</em> 可以直接理解成模型的工作环境：它负责组织会话、提供可调用的工具、执行具体操作，再把结果交回给模型。以改代码为例，模型判断应该先读哪个文件，DSH 调用读取工具把内容送进去；模型提出修改，DSH 执行写入和测试。模型负责判断下一步，Harness 负责把判断接到真实的文件和终端上。DeepSeek 是默认可用的模型渠道之一，也可以按支持的方式接入其他模型。</p>
+<p>DSH 官方用 “Everything is a Plugin” 概括它的架构。日常使用不需要先啃插件机制，更直观的感受是：基础能力随产品自带，缺什么可以去社区找，还不顺手就自己照着扩展点写一个。后面重点提到的 <code>dsh-context</code>，就是一个需要另外安装的社区插件，而不是新装 DSH 就会出现的默认面板。</p>
+<h2 id="几个会话一起跑时，GUI-省掉的不是打字"><a href="#几个会话一起跑时，GUI-省掉的不是打字" class="headerlink" title="几个会话一起跑时，GUI 省掉的不是打字"></a>几个会话一起跑时，GUI 省掉的不是打字</h2><p>以前我在<a href="/2026/07/16/Tools/my-software-flea-market/">《来逛逛我的软件杂货铺》</a>里写过一段关于键盘和鼠标的看法：鼠标需要移动、定位、确认；键盘则把常用操作编码成一组离散的输入。在单个程序、单个任务里连续下指令，键盘和终端（TUI）往往更快、更干脆，这也是我一直喜欢在终端里用 Pi 的原因。</p>
+<p>但用上多个 Agent 并行之后，我发现这套直觉只覆盖了一半场景。</p>
+<p>Agent 天然是一个<strong>多线程协作</strong>的工作方式：一个会话在跑测试，一个在查文档，另一个可能停在某一步等你确认权限。此时人回到电脑前，第一步往往不是“在当前会话里敲下一条指令”，而是<strong>在几个并行任务里找到最需要我处理的那一个</strong>。</p>
+<p>如果全靠终端窗口或标签页切换，你经常得切进去扫一眼最后几行输出，才能判断它到底是在继续跑、已经报错，还是在等你点头。DSH 的图形界面把会话列表、运行状态和等待提示留在侧栏，细节折叠在各自的会话流里——这里图形界面省下的不是打字，而是反复定位和核对状态的注意力。桌面端日常跑起来的资源占用，体感上也比 Codex 桌面端轻一些。</p>
+<p>反过来，如果你一天只开一个会话，或者早就用 tmux 和多标签页把终端管得很顺手，为界面切换工具未必划算。在我自己的使用里，这两件事并不矛盾：在会话之间做注意力路由时，图形界面的总览更好用；真正在某一个项目里高频推进时，终端依然很顺手。</p>
+<h2 id="上下文占用变大了，到底是哪部分变大了"><a href="#上下文占用变大了，到底是哪部分变大了" class="headerlink" title="上下文占用变大了，到底是哪部分变大了"></a>上下文占用变大了，到底是哪部分变大了</h2><p>打开聊天界面，人很容易把屏幕上看到的那几轮对话当成模型收到的全部内容。实际上，每一次请求背后还可能跟着系统规则、几十个工具的名称与参数定义、前面读过的长文件，以及被注入当前会话的技能（Skill）说明。它们和聊天历史一起，共同占用模型的上下文窗口。</p>
+<p>很多工具只会给你一个总占用率或剩余百分比。但“还剩 30%”只能回答还能聊多久，回答不了“为什么才聊了两轮就占了一半”。如果固定开销主要来自工具定义，该检查的是哪些工具根本没必要常驻；如果是刚才读了一份长日志，问题则在读取范围，而不在于要不要重开会话。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context/blob/main/docs/current-context.png"><img src="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/current-context.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/current-context.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="dsh-context 的当前上下文示例：按系统提示、工具定义、消息和工具结果等类别拆分占用"></a></p>
+<p><em>图：<code>dsh-context</code> <a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context">上游项目的公开示例</a>，以下界面截图均来自该仓库。</em></p>
+<p>这正是 <code>dsh-context</code> 最打动我的地方。它在可视化上做得非常扎实，不仅能拆开看当前这一轮的系统提示、工具定义、消息和工具结果，还把单会话总览、时间线演变、按类别聚合的详情浏览器，甚至多 Agent 编队视角都做进了同一个插件里。</p>
+<p>平时跑普通任务时，我并不会一直盯着这些图表；但只要遇到模型响应突然变慢、开始反复兜圈子，或者怀疑某项配置没生效，打开这几个面板就像给会话做一次现场体检——不用靠猜去调提示词，直接就能定位是哪一块出了问题：</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context/blob/main/docs/context-overview.png"><img src="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-overview.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-overview.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Context panel overview：单个会话的 context 面板总览"></a></p>
+<p><em>图：单个会话的 Context 总览界面，适合快速扫一眼当前状态与核心指标。</em></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context/blob/main/docs/context-timeline.png"><img src="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-timeline.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-timeline.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Context Timeline with the step brief：上下文时间线面板"></a></p>
+<p><em>图：上下文时间线面板，最直观地展示每一步之后上下文构成是怎么膨胀或变化的。</em></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context/blob/main/docs/context-browser-tool-result.png"><img src="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-browser-tool-result.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/context-browser-tool-result.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="A tool result expanded with Raw/Markdown toggle：聚合分类与工具结果展开详情"></a></p>
+<p><em>图：按类别聚合的上下文浏览器，需要排查某次工具返回是否过大时，可以直接展开并切换 Raw &#x2F; Markdown 查看详情。</em></p>
+<p>因为 DSH 本身自带子 Agent（Subagent）协作能力，<code>dsh-context</code> 还专门做了一个 Fleet 编队总览视图。当一个主会话派生出多个子 Agent 分头干活时，在这里能直接看到各个 Agent 的状态、协作网络和跨 Agent 的任务事件流，不用在几个子会话之间来回翻找。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context/blob/main/docs/fleet-overview.png"><img src="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/fleet-overview.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/bowenliang123/dsh-context/main/docs/fleet-overview.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="6 个 Agent 的编队总览：编队摘要、Agent 网络、跨 Agent 协作、协作任务与事件检查"></a></p>
+<p><em>图：多 Agent 编队总览，能直观看到子 Agent 的运行状态与彼此之间的通信协作。</em></p>
+<p>不过信息量做足了也有个小代价：刚装上时界面元素偏多，略显复杂，需要自己点开几个视图稍微熟悉一下，才能顺手挑出当下最需要看的那一页。</p>
+<p>这种可见性甚至帮我抓到过一个之前一直没发现的配置盲区。为了统一管理自己的各类工作流技能，我把所有 Skill 都集中放在同一个中枢目录里。以前在这个目录下启动 Pi Agent 时，我一直默认它会自动把这些 Skill 的说明目录加载进上下文；后来我在同一目录下打开 DSH，顺手点开 <code>dsh-context</code> 面板看了一眼，才发现上下文里根本没有相关的 Skill 说明。跟着 DSH 的设置补上 Skill 目录路径后，面板里立刻就能看到 Skill Catalog 被完整注入了进去。这件事反过来提醒我去查 Pi 的配置——果然，Pi 那边同样没有自动载入，我顺手把 Pi 的加载机制也一并调好了。</p>
+<p>很多时候，“上下文工程（Context Engineering）”听起来像一套很玄的方法论。但只要有了这种可观测的面板，它对普通使用者来说就会落地成非常具体的动作：看一眼这一轮到底带了什么、把不需要的规则和工具挪出去、再验证一次是不是真的生效了。</p>
+<h2 id="像前-AI-时代的-VS-Code-一样，把扩展空间留给用户"><a href="#像前-AI-时代的-VS-Code-一样，把扩展空间留给用户" class="headerlink" title="像前 AI 时代的 VS Code 一样，把扩展空间留给用户"></a>像前 AI 时代的 VS Code 一样，把扩展空间留给用户</h2><p><code>dsh-context</code> 让我对 DSH 的插件生态多了一层好感。它有点像前 AI 时代的 VS Code：主产品不必把所有面板和功能都塞进默认界面，只要把扩展点留得足够干净，社区和用户就能按自己的需要长出各种顺手的工具。</p>
+<p>这个类比讲的是产品结构，不是说两边的生态规模已经相当。真正有价值的地方在于：<strong>当你能说清自己缺哪一块信息、哪一步不顺手时，可以只补上那一块，而不必为了一个小功能连整个工作习惯一起换掉。</strong> 比如需要细看上下文的人可以装上 <code>dsh-context</code>，只想安安静静改代码的人用原生界面就够了。</p>
+<p>当然，DSH 目前仍处在快速迭代的开发预览阶段，插件接口的兼容性会随版本变化；插件本质上也是在宿主环境里跑代码，安装来源和权限边界同样需要自己留心。</p>
+<p>如果你打算试试 DSH，不需要一上来就去插件市场挑一长串扩展。先挑一个自己熟悉的工作区，用默认配置跑一件需要读文件或调工具的真实任务；等到某一次你开始好奇“它为什么在这里变慢了”或者“我写的规则到底有没有进上下文”，再装上 <code>dsh-context</code> 看一眼，往往就能分辨自己真正需要的究竟是换一个模型，还是一个更看得懂的 Agent 工作环境。</p>
+<p>相关入口：<a target="_blank" rel="noopener" href="https://deepseek-harness.github.io/deepseek-harness/">DeepSeek Harness 官方文档</a> · <a target="_blank" rel="noopener" href="https://github.com/bowenliang123/dsh-context">dsh-context 项目</a></p>
+
+  </div>
+  
+  
+    
+    <div class='footer'>
+       <!-- 参考资料、相关资料等 -->
       
-        <div>
-          <a class='readmore' href='/2026/09/10/Tools/AI/pi-agent-diy-design-and-implementation/' itemprop="url">
-            阅读全文
-          </a>
-        </div>
+       <!-- 相关文章 -->
+      
+      <!-- 版权声明组件 -->
+      
+      <!-- 打赏组件 -->
       
     </div>
   
+  
+    
 
+
+  <div class='article-meta' id="bottom">
+    <div class='new-meta-box'>
+      
+        
+          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-01T12:16:47+08:00">
+  <a class='notlink'>
+    <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
+    <p>更新于：2026年12月1日</p>
+  </a>
 </div>
 
-          </div>
         
       
         
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable blur"  itemscope itemtype="http://schema.org/Article" >
-  <link itemprop="mainEntityOfPage" href="https://henryk39b5.github.io/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/">
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Henry's Cabin">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/Post">
-    <meta itemprop="name" content="Henry's Cabin">
-    <meta itemprop="description" content="Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。">
-  </span>
-  
-  
-  
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-  
-    
-    <h2 class="article-title"  itemprop="name headline">
-      <a href="/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/"  itemprop="url">
-        Pi Agent：除了 Agent Loop，其余都交给你
-      </a>
-    </h2>
-  
-  <div class='md article-desc' itemprop="articleBody">
-    
-      
-        Pi 最吸引我的地方，是它让使用者参与定义自己的 Agent 应该怎样工作。
-这件事听起来很像“可扩展”，但真正使用时，区别不只在于能不能安装插件。界面里显示什么，哪些工具需要常驻，工作规则怎样进入上下文，任务完成后要不要提醒，甚至命令应该运行在哪一种 Shell 中，都可以成为用户自己的选择。
-当然，开始使用 Pi 不需要先回答这些问题。它本身就是一款能够读取代码、修改文件和运行测试的终端...
-      
-    
-  </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        
           
-          <a class='avatar' href='/'><img src='https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png'></a>
-          <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-            <meta itemprop="image" content="https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png">
-            <meta itemprop="name" content="Henry">
-            <meta itemprop="url" content="/">
-          </span>
+  
+  <div class="new-meta-item meta-tags"><a class="tag" href="/tags/AI-%E5%B7%A5%E5%85%B7/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>AI 工具</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/Agent-Harness/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>Agent Harness</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/DeepSeek-Harness/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>DeepSeek Harness</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/Context-Engineering/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>Context Engineering</p></a></div>
+  <span hidden itemprop="keywords">AI 工具 Agent Harness DeepSeek Harness Context Engineering</span>
+
+
         
-        <time itemprop="dateCreated datePublished" datetime="2026-09-09T22:30:00+08:00">2026-09-09</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/Tools/">Tools</a><span class="sep"></span><a class="category-link" href="/categories/Tools/AI/">AI</a>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/Tools/" itemprop="url"><span itemprop="name">Tools</span></a>
-            </span>
-          
-            <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="/categories/Tools/AI/" itemprop="url"><span itemprop="name">AI</span></a>
-            </span>
-          
-        
-      </div>
-      
-        <div>
-          <a class='readmore' href='/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/' itemprop="url">
-            阅读全文
-          </a>
-        </div>
       
     </div>
+    <!-- Custom Files bottomMeta begin -->
+    
+  <div class="new-meta-box blogverse-share-meta">
+    <div class="new-meta-item blogverse-copy-share">
+      <button
+        type="button"
+        class="notlink blogverse-share-copy-button"
+        data-blogverse-share-copy
+        data-title="DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要"
+        data-site="Henry&#39;s Cabin"
+        data-url="https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/"
+        aria-label="复制文章标题和链接"
+      >
+        <i class="fa-solid fa-share-nodes fa-fw" aria-hidden="true"></i>
+        <p>复制分享</p>
+      </button>
+    </div>
+  </div>
+
+
+    <!-- Custom Files bottomMeta end -->
+  </div>
+
+
+  
   
 
-</div>
-
-          </div>
-        
+  
+    <div class="prev-next">
       
-    
-  </section>
-  
-    
-  
-
-
-    
-  
-</div>
-<aside id='l_side' itemscope itemtype="http://schema.org/WPSideBar">
-  
-
-  
-    
-    
       
-<section class="widget blogger desktop mobile pjax">
-  <div class='content'>
-    
-      
-        <a class='avatar flat-box rectangle' href='/about/'>
-          <img no-lazy src='https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/boy.png'/>
+        <a class='next' href='/2026/07/16/Tools/my-software-flea-market/'>
+          <p class='title'>来逛逛我的软件杂货铺：这些年我用过的工具<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
+          <p class='content'>电脑里总有一些软件，平时几乎感觉不到它们的存在；直到换了一台新电脑、需要处理一批文件，或者某个操作突然变得很麻烦，才会发现它们早已嵌进了自己的习惯里。
+这篇文章就是我的软件杂货铺。里面有每天开机...</p>
         </a>
       
-    
-    
-      <div class='text'>
-        
-          <h2>Henry</h2>
-        
-        
-        
-      </div>
-    
-    
-      <div class="social-wrapper">
-        
-          
-            <a href="https://github.com/HenryK39B5/"
-              class="social fab fa-github flat-btn"
-              target="_blank"
-              rel="external nofollow noopener noreferrer">
-              
-            </a>
-          
-        
-      </div>
-    
-  </div>
-</section>
+    </div>
+  
+  <!-- Custom Files postEnd begin-->
+  
+  <!-- Custom Files postEnd end-->
+</article>
 
+
+  
+
+
+  <article class="post white-box shadow floatable blur" id="comments">
+    <span hidden>
+      <meta itemprop="discussionUrl" content="/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/index.html#comments">
+    </span>
+    <p ct><i class='fa-solid fa-comments'></i> 评论</p>
     
+
+    <div id="layoutHelper-comments"></div>
+
+  </article>
+
+
+
+
+
+
+</div>
+<aside id='l_side' itemscope itemtype="http://schema.org/WPSideBar">
   
 
   
@@ -2811,12 +2831,12 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
           <li><a class="flat-box"
             title="/categories/Tools/" href="/categories/Tools/"
             active-action="action-categoriesTools"
-            ><div class='name'>Tools</div><div class='badge'>(5)</div></a></li>
+            ><div class='name'>Tools</div><div class='badge'>(4)</div></a></li>
         
           <li><a class="flat-box child"
             title="/categories/Tools/AI/" href="/categories/Tools/AI/"
             active-action="action-categoriesToolsAI"
-            ><div class='name'>AI</div><div class='badge'>(2)</div></a></li>
+            ><div class='name'>AI</div><div class='badge'>(1)</div></a></li>
         
           <li><a class="flat-box child"
             title="/categories/Tools/Markdown/" href="/categories/Tools/Markdown/"
@@ -2856,7 +2876,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 
     <div class='content'>
-      <a href="/tags/AI-%E5%8A%A9%E6%89%8B/" style="font-size: 14px; color: #999">AI 助手</a> <a href="/tags/AI-%E5%B7%A5%E5%85%B7/" style="font-size: 24px; color: #555">AI 工具</a> <a href="/tags/API/" style="font-size: 14px; color: #999">API</a> <a href="/tags/Agent-Harness/" style="font-size: 14px; color: #999">Agent Harness</a> <a href="/tags/Claude/" style="font-size: 14px; color: #999">Claude</a> <a href="/tags/Codex/" style="font-size: 14px; color: #999">Codex</a> <a href="/tags/Coding-Agent/" style="font-size: 17.33px; color: #828282">Coding Agent</a> <a href="/tags/DIY/" style="font-size: 14px; color: #999">DIY</a> <a href="/tags/Extension/" style="font-size: 14px; color: #999">Extension</a> <a href="/tags/Harness-Engineering/" style="font-size: 14px; color: #999">Harness Engineering</a> <a href="/tags/Hexo/" style="font-size: 17.33px; color: #828282">Hexo</a> <a href="/tags/Markdown/" style="font-size: 24px; color: #555">Markdown</a> <a href="/tags/OpenAI/" style="font-size: 14px; color: #999">OpenAI</a> <a href="/tags/Personal-Agent-Hub/" style="font-size: 14px; color: #999">Personal Agent Hub</a> <a href="/tags/Pi-Agent/" style="font-size: 17.33px; color: #828282">Pi Agent</a> <a href="/tags/Skills/" style="font-size: 14px; color: #999">Skills</a> <a href="/tags/Typora/" style="font-size: 14px; color: #999">Typora</a> <a href="/tags/Volantis/" style="font-size: 14px; color: #999">Volantis</a> <a href="/tags/Windows/" style="font-size: 14px; color: #999">Windows</a> <a href="/tags/vibe-coding/" style="font-size: 20.67px; color: #6c6c6c">vibe-coding</a> <a href="/tags/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" style="font-size: 17.33px; color: #828282">个人博客搭建</a> <a href="/tags/%E4%B8%AD%E8%BD%AC%E7%AB%99/" style="font-size: 14px; color: #999">中转站</a> <a href="/tags/%E5%86%99%E4%BD%9C/" style="font-size: 17.33px; color: #828282">写作</a> <a href="/tags/%E5%86%99%E4%BD%9C%E5%B7%A5%E5%85%B7/" style="font-size: 14px; color: #999">写作工具</a> <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" style="font-size: 14px; color: #999">工作流</a> <a href="/tags/%E5%BD%B1%E8%A7%86/" style="font-size: 14px; color: #999">影视</a> <a href="/tags/%E6%8E%92%E7%89%88/" style="font-size: 14px; color: #999">排版</a> <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/" style="font-size: 14px; color: #999">效率工具</a> <a href="/tags/%E6%B5%81%E5%AA%92%E4%BD%93/" style="font-size: 14px; color: #999">流媒体</a> <a href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/" style="font-size: 14px; color: #999">知识管理</a> <a href="/tags/%E7%BA%AA%E5%BD%95%E7%89%87/" style="font-size: 14px; color: #999">纪录片</a> <a href="/tags/%E7%BC%96%E7%A8%8B/" style="font-size: 14px; color: #999">编程</a> <a href="/tags/%E8%84%B1%E5%8F%A3%E7%A7%80/" style="font-size: 14px; color: #999">脱口秀</a> <a href="/tags/%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90/" style="font-size: 14px; color: #999">软件推荐</a> <a href="/tags/%E9%9F%B3%E4%B9%90/" style="font-size: 14px; color: #999">音乐</a> <a href="/tags/%E9%9F%B3%E4%B9%90%E8%B5%84%E6%BA%90/" style="font-size: 14px; color: #999">音乐资源</a> <a href="/tags/%E9%9F%B3%E8%B4%A8/" style="font-size: 14px; color: #999">音质</a>
+      <a href="/tags/AI-%E5%8A%A9%E6%89%8B/" style="font-size: 14px; color: #999">AI 助手</a> <a href="/tags/AI-%E5%B7%A5%E5%85%B7/" style="font-size: 21.5px; color: #666">AI 工具</a> <a href="/tags/API/" style="font-size: 14px; color: #999">API</a> <a href="/tags/Agent-Harness/" style="font-size: 14px; color: #999">Agent Harness</a> <a href="/tags/Claude/" style="font-size: 14px; color: #999">Claude</a> <a href="/tags/Codex/" style="font-size: 14px; color: #999">Codex</a> <a href="/tags/Context-Engineering/" style="font-size: 14px; color: #999">Context Engineering</a> <a href="/tags/DeepSeek-Harness/" style="font-size: 14px; color: #999">DeepSeek Harness</a> <a href="/tags/Harness-Engineering/" style="font-size: 14px; color: #999">Harness Engineering</a> <a href="/tags/Hexo/" style="font-size: 16.5px; color: #888">Hexo</a> <a href="/tags/Markdown/" style="font-size: 24px; color: #555">Markdown</a> <a href="/tags/OpenAI/" style="font-size: 14px; color: #999">OpenAI</a> <a href="/tags/Personal-Agent-Hub/" style="font-size: 14px; color: #999">Personal Agent Hub</a> <a href="/tags/Skills/" style="font-size: 14px; color: #999">Skills</a> <a href="/tags/Typora/" style="font-size: 14px; color: #999">Typora</a> <a href="/tags/Volantis/" style="font-size: 14px; color: #999">Volantis</a> <a href="/tags/Windows/" style="font-size: 14px; color: #999">Windows</a> <a href="/tags/vibe-coding/" style="font-size: 19px; color: #777">vibe-coding</a> <a href="/tags/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/" style="font-size: 16.5px; color: #888">个人博客搭建</a> <a href="/tags/%E4%B8%AD%E8%BD%AC%E7%AB%99/" style="font-size: 14px; color: #999">中转站</a> <a href="/tags/%E5%86%99%E4%BD%9C/" style="font-size: 16.5px; color: #888">写作</a> <a href="/tags/%E5%86%99%E4%BD%9C%E5%B7%A5%E5%85%B7/" style="font-size: 14px; color: #999">写作工具</a> <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" style="font-size: 14px; color: #999">工作流</a> <a href="/tags/%E5%BD%B1%E8%A7%86/" style="font-size: 14px; color: #999">影视</a> <a href="/tags/%E6%8E%92%E7%89%88/" style="font-size: 14px; color: #999">排版</a> <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/" style="font-size: 14px; color: #999">效率工具</a> <a href="/tags/%E6%B5%81%E5%AA%92%E4%BD%93/" style="font-size: 14px; color: #999">流媒体</a> <a href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/" style="font-size: 14px; color: #999">知识管理</a> <a href="/tags/%E7%BA%AA%E5%BD%95%E7%89%87/" style="font-size: 14px; color: #999">纪录片</a> <a href="/tags/%E7%BC%96%E7%A8%8B/" style="font-size: 14px; color: #999">编程</a> <a href="/tags/%E8%84%B1%E5%8F%A3%E7%A7%80/" style="font-size: 14px; color: #999">脱口秀</a> <a href="/tags/%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90/" style="font-size: 14px; color: #999">软件推荐</a> <a href="/tags/%E9%9F%B3%E4%B9%90/" style="font-size: 14px; color: #999">音乐</a> <a href="/tags/%E9%9F%B3%E4%B9%90%E8%B5%84%E6%BA%90/" style="font-size: 14px; color: #999">音乐资源</a> <a href="/tags/%E9%9F%B3%E8%B4%A8/" style="font-size: 14px; color: #999">音质</a>
     </div>
   </section>
 
@@ -2868,85 +2888,48 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     
     
       
-<section class="widget desktop mobile pjax">
-  
-  <header>
-    
-      <i class="fa-solid fa-award fa-fw" aria-hidden="true"></i><span class='name'>站点信息</span>
-    
-  </header>
-
-
-  <div class='content'>
-    <div class="webinfo">
-      
-        <div class="webinfo-item">
-          <div>文章数目：</div>
-          <div>13 篇</div>
-        </div>
-      
-
-      
-        <div class="webinfo-item">
-          <div>已运行时间：</div>
-          <div id="webinfo-runtime-count"></div>
-        </div>
-      
-
-
-      
-        <div class="webinfo-item">
-          <div>本站总字数：</div>
-          <div>45.5k 字</div>
-        </div>
-      
-
-      
-
-      
-
-      
-        <div class="webinfo-item">
-          <div>最后活动时间：</div>
-          <div id="last-update-show">2026-10-02 日</div>
-        </div>
-      
-    </div>
-  </div>
-</section>
-
-    
-  
-
-  
-    
-    
-      
-
-<section class="widget desktop mobile pjax">
-  
-  <header>
-    
-      <i class="fa-solid fa-clock WISTERIA fa-fw" aria-hidden="true"></i><span class='name'>最近更新</span>
-    
-  </header>
-
-
-  <div class='content'>
-    <ul class="list entry navigation"><li><a class="widget-last" href="/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/"><div class="item"><time>2026-10-02</time><span>Tools</span></div><span>Pi Agent：除了 Agent Loop，其余都交给你</span></a></li><li><a class="widget-last" href="/2026/09/10/Tools/AI/pi-agent-diy-design-and-implementation/"><div class="item"><time>2026-10-02</time><span>Tools</span></div><span>打造更顺手的 Pi Agent：我的 DIY 设计与实现</span></a></li><li><a class="widget-last" href="/2026/03/19/Technique/personal-agent-hub-design-notes/"><div class="item"><time>2026-08-29</time><span>Technique</span></div><span>如何让 AI 更懂你的工作方式：Personal Agent Hub 设计笔记</span></a></li><li><a class="widget-last" href="/2026/05/14/Tools/Markdown/typora-markdown-reading-ai-tool-customization/"><div class="item"><time>2026-08-23</time><span>Tools</span></div><span>颜值也是生产力：Typora、Markdown 阅读与 AI 时代的工具改造</span></a></li><li><a class="widget-last" href="/2026/07/16/Tools/my-software-flea-market/"><div class="item"><time>2026-08-23</time><span>Tools</span></div><span>来逛逛我的软件杂货铺：这些年我用过的工具</span></a></li></ul>
-  </div>
-</section>
-
     
   
 
 
 <div class="widget-sticky pjax">
 
+  
+  
+
+
+  <section class="widget toc-wrapper desktop mobile " id="toc-div" >
+    
+  <header>
+    
+      <i class="fa-solid fa-list fa-fw" aria-hidden="true"></i><span class='name'>本文目录</span>
+    
+  </header>
+
+
+    <div class='content'>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#DeepSeek-Harness-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">DeepSeek Harness 是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E4%BC%9A%E8%AF%9D%E4%B8%80%E8%B5%B7%E8%B7%91%E6%97%B6%EF%BC%8CGUI-%E7%9C%81%E6%8E%89%E7%9A%84%E4%B8%8D%E6%98%AF%E6%89%93%E5%AD%97"><span class="toc-number">2.</span> <span class="toc-text">几个会话一起跑时，GUI 省掉的不是打字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8D%A0%E7%94%A8%E5%8F%98%E5%A4%A7%E4%BA%86%EF%BC%8C%E5%88%B0%E5%BA%95%E6%98%AF%E5%93%AA%E9%83%A8%E5%88%86%E5%8F%98%E5%A4%A7%E4%BA%86"><span class="toc-number">3.</span> <span class="toc-text">上下文占用变大了，到底是哪部分变大了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%83%8F%E5%89%8D-AI-%E6%97%B6%E4%BB%A3%E7%9A%84-VS-Code-%E4%B8%80%E6%A0%B7%EF%BC%8C%E6%8A%8A%E6%89%A9%E5%B1%95%E7%A9%BA%E9%97%B4%E7%95%99%E7%BB%99%E7%94%A8%E6%88%B7"><span class="toc-number">4.</span> <span class="toc-text">像前 AI 时代的 VS Code 一样，把扩展空间留给用户</span></a></li></ol>
+    </div>
+  </section>
+
+  
+
 </div>
 
 
 <!-- 没有 pjax 占位会报错 万恶的 pjax -->
+
+  <div class="pjax">
+    <!-- pjax占位 -->
+  </div>
+
+  <div class="pjax">
+    <!-- pjax占位 -->
+  </div>
+
+  <div class="pjax">
+    <!-- pjax占位 -->
+  </div>
 
   <div class="pjax">
     <!-- pjax占位 -->
@@ -2966,13 +2949,14 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </aside>
 
 
+
           <!--此文件用来存放一些不方便取值的变量-->
 <!--思路大概是将值藏到重加载的区域内-->
 
 <pjax>
 <script>
   window.pdata={}
-  pdata.ispage=false;
+  pdata.ispage=true;
   pdata.commentPath="";
   pdata.commentPlaceholder="";
   pdata.commentConfig={};
@@ -3777,7 +3761,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
   <script>
-  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp"];
+  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp"];
   let index = 0;
   let IntervalParallax = null;
 
@@ -4004,7 +3988,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/tags/Coding Agent/","name":"Coding Agent"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"wordCount":0,"image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Tools/","name":"Tools"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Tools/AI/","name":"AI"}},{"@type":"ListItem","position":3,"item":{"@id":"https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/","name":"DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"DeepSeek Harness：当 Agent 进入多线程工作，界面与“看得见上下文”为什么重要","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://henryk39b5.github.io/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/","wordCount":0,"datePublished":"2026-12-01T04:00:00.000Z","dateModified":"2026-12-01T04:16:47.729Z","articleSection":"Tools","keywords":"AI 工具,Agent Harness,DeepSeek Harness,Context Engineering","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
