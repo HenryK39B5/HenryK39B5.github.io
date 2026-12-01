@@ -50,11 +50,11 @@
 <meta property="og:title" content="AI 中转站使用笔记">
 <meta property="og:url" content="https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/index.html">
 <meta property="og:site_name" content="Henry&#39;s Cabin">
-<meta property="og:description" content="在中国大陆使用 ChatGPT、Claude、Codex 这类海外模型，困难往往不只来自模型本身。支付渠道、账号验证、地区风控、订阅额度、网络连接和客户端配置，都可能卡住实际使用。 中转站把其中几项问题封装在了一起：用户用人民币充值，获得 API 地址和 Key，再把模型接入 Codex、Claude Code、Cherry Studio 等工具。这个过程更方便，也更灵活，但底层风险并没有消失，只">
+<meta property="og:description" content="在大陆用 ChatGPT、Claude、Codex 这类海外模型，真正卡住人的往往不是模型本身，而是外围的一堆门槛：海外银行卡支付、手机号和地区风控、封号风险、订阅额度，再加上本地网络和客户端配置。 AI 中转站做的事情，就是把前面几道坎打包接过去：你用人民币充值，拿到一组 API 地址和 Key，就能直接接进各种客户端和 Agent 工具里按量使用。门槛确实降下来了，但底层的稳定性、隐私和上游风">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png">
 <meta property="article:published_time" content="2026-04-22T07:50:54.000Z">
-<meta property="article:modified_time" content="2026-08-22T13:27:59.349Z">
+<meta property="article:modified_time" content="2026-12-01T04:38:00.000Z">
 <meta property="article:author" content="Henry">
 <meta property="article:tag" content="AI 工具">
 <meta property="article:tag" content="vibe-coding">
@@ -1775,7 +1775,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     debug: "env",
     cdn: {"js":{"app":"/js/app.7a2c825e.js","parallax":"/js/plugins/parallax.8bf0ab10.js","rightMenu":"/js/plugins/rightMenu.d9437285.js","rightMenus":"/js/plugins/rightMenus.80d861b1.js","sites":"/js/plugins/tags/sites.76bf19b8.js","friends":"/js/plugins/tags/friends.f372da57.js","contributors":"/js/plugins/tags/contributors.aec80453.js","search":"/js/search/hexo.85946653.js"},"css":{"style":"/css/style.3b1ca89f.css"}},
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1654736714924/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1796099465630),
+    lastupdate: new Date(1796099827780),
     sidebar: {
       for_page: ["blogger","category","tagcloud","webinfo","lastupdate"],
       for_post: ["category","tagcloud","toc"],
@@ -2606,10 +2606,14 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
             
   <div class='new-meta-item category'>
     <i class="fa-solid fa-folder-open fa-fw" aria-hidden="true"></i>
-    <a class="category-link" href="/categories/Tools/">Tools</a>
+    <a class="category-link" href="/categories/Tools/">Tools</a><span class="sep"></span><a class="category-link" href="/categories/Tools/AI/">AI</a>
     
       <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
         <a href="/categories/Tools/" itemprop="url"><span itemprop="name">Tools</span></a>
+      </span>
+    
+      <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+        <a href="/categories/Tools/AI/" itemprop="url"><span itemprop="name">AI</span></a>
       </span>
     
   </div>
@@ -2632,13 +2636,13 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
   <div class="new-meta-item wordcount">
     <a class='notlink'>
       <i class="fa-solid fa-keyboard fa-fw" aria-hidden="true"></i>
-      <p>字数：3.5k 字</p>
+      <p>字数：2.1k 字</p>
     </a>
   </div>
   <div class="new-meta-item readtime">
     <a class='notlink'>
       <i class="fa-solid fa-hourglass-half fa-fw" aria-hidden="true"></i>
-      <p>时长：12 分钟</p>
+      <p>时长：7 分钟</p>
     </a>
   </div>
 
@@ -2655,85 +2659,50 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
   <div id="layoutHelper-page-plugins"></div>
   <div id="post-body" itemprop="articleBody">
-    <p>在中国大陆使用 ChatGPT、Claude、Codex 这类海外模型，困难往往不只来自模型本身。支付渠道、账号验证、地区风控、订阅额度、网络连接和客户端配置，都可能卡住实际使用。</p>
-<p>中转站把其中几项问题封装在了一起：用户用人民币充值，获得 API 地址和 Key，再把模型接入 Codex、Claude Code、Cherry Studio 等工具。这个过程更方便，也更灵活，但底层风险并没有消失，只是换了一种承担方式。</p>
-<p>这篇文章记录我对中转站的理解、选择方法和当前使用方案。资源链接会保留，但只作为入口；更重要的是说明这种服务解决了什么问题，又把哪些风险交给了使用者。</p>
-<p>中转站不是官方服务，本文也不构成购买建议。比较稳妥的做法是小额测试、及时备份，不把余额、工作流和敏感信息集中在单一中转站。</p>
-<h2 id="为什么国内用户会选择中转站"><a href="#为什么国内用户会选择中转站" class="headerlink" title="为什么国内用户会选择中转站"></a>为什么国内用户会选择中转站</h2><h3 id="降低支付和账号门槛"><a href="#降低支付和账号门槛" class="headerlink" title="降低支付和账号门槛"></a>降低支付和账号门槛</h3><p>对不少大陆用户来说，海外模型首先存在支付门槛。开通官方会员通常需要能够完成海外支付的银行卡、通过应用商店订阅，或者寻找代充。每种方式都有额外成本，也可能遇到支付失败、汇率、风控和售后问题。</p>
-<p>账号本身同样可能成为障碍。ChatGPT 过去出现过手机号验证要求；Claude 的地区限制和封号风险也让不少用户更加谨慎。具体规则会变化，但共同问题是：用户不仅要为模型付费，还要维护一个能够正常登录和续费的海外账号。</p>
-<p>中转站把支付、上游账号和 API 接入封装起来。用户只需要充值和配置 API，不必逐一解决海外支付和账号验证问题。它降低了接入门槛，但并没有消除风险，而是把风险转移到了中转站及其上游账号体系。</p>
-<h3 id="填补订阅套餐之间的空隙"><a href="#填补订阅套餐之间的空隙" class="headerlink" title="填补订阅套餐之间的空隙"></a>填补订阅套餐之间的空隙</h3><p>官方订阅适合相对稳定的日常使用，但不同人的需求强度并不一样。有些人主要进行普通对话，有些人会在某几天集中进行高强度开发，让 coding agent 连续读取文件、调用工具和运行测试。</p>
-<p>我属于后者，但并不是持续的重度用户。Plus 在普通使用中更省心，可是在高强度开发阶段，周额度消耗得很快。单独购买一个月 Pro 能获得更高容量，但当重型任务只集中在一段时间时，套餐和需求仍然可能不匹配。</p>
-<p>按量计费的中转站填补了这段空隙：短期用量高于 Plus、接近或达到 Pro 强度时，我可以按实际消耗增加支出；任务结束后，又不必继续维持更高档订阅。</p>
-<h2 id="中转站处在工具链的哪一层"><a href="#中转站处在工具链的哪一层" class="headerlink" title="中转站处在工具链的哪一层"></a>中转站处在工具链的哪一层</h2><p>一条实际的 AI 工作链路可以简化成下面五层：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">工作任务</span><br><span class="line">   ↓</span><br><span class="line">客户端：Codex / Claude Code / Cherry Studio</span><br><span class="line">   ↓</span><br><span class="line">配置管理：CC Switch</span><br><span class="line">   ↓</span><br><span class="line">模型入口：官方服务 / 中转站 API</span><br><span class="line">   ↓</span><br><span class="line">网络连接：本地网络 / 梯子</span><br></pre></td></tr></table></figure>
+    <p>在大陆用 ChatGPT、Claude、Codex 这类海外模型，真正卡住人的往往不是模型本身，而是外围的一堆门槛：海外银行卡支付、手机号和地区风控、封号风险、订阅额度，再加上本地网络和客户端配置。</p>
+<p><strong>AI 中转站</strong>做的事情，就是把前面几道坎打包接过去：你用人民币充值，拿到一组 API 地址和 Key，就能直接接进各种客户端和 Agent 工具里按量使用。门槛确实降下来了，但底层的稳定性、隐私和上游风控并没有凭空消失，只是换了一种承担方式。</p>
+<p>这篇笔记记录我对中转站的理解、筛选方法，以及我自己一直用到现在的方案。</p>
+<h2 id="为什么会需要中转站"><a href="#为什么会需要中转站" class="headerlink" title="为什么会需要中转站"></a>为什么会需要中转站</h2><h3 id="绕开支付和账号维护的麻烦"><a href="#绕开支付和账号维护的麻烦" class="headerlink" title="绕开支付和账号维护的麻烦"></a>绕开支付和账号维护的麻烦</h3><p>官方订阅听起来很直接，但实际开通往往要先解决海外支付渠道、代充汇率或者应用商店地区切换；账号本身也得小心维护，手机号验证、地区限制和莫名其妙的封号风控都很常见。</p>
+<p>中转站把支付、上游账号和 API 封装在后端。对使用者来说，不用自己去养海外账号，也不用折腾外币信用卡，拿到 Key 就能跑起来。当然，这也意味着原本由你自己扛的账号风险，转移到了中转站的运营能力和上游渠道上。</p>
+<h3 id="填补订阅套餐之间的空隙"><a href="#填补订阅套餐之间的空隙" class="headerlink" title="填补订阅套餐之间的空隙"></a>填补订阅套餐之间的空隙</h3><p>官方月度订阅其实很像健身房月卡：平台按全体用户的平均使用强度定价，少数高频用户能把额度吃满，大多数人用不完。如果你每天的用量很稳定，Plus 或 Pro 往往是最省心的选择。</p>
+<p>但做开发或跑 Agent 任务时，很多人的用量是<strong>脉冲式</strong>的——平时只是轻度问答，某几天集中写代码、让 Coding Agent 连续读文件跑测试，Plus 的周额度很快就会见底；可为了这几天的高强度去开一个月 Pro，任务结束后又会大量闲置。</p>
+<p>按量计费的中转站刚好卡在这个空隙里：忙的时候按实际消耗多花一点，闲下来就停在那里不扣月费。它不一定比官方更便宜，换来的是付费弹性。</p>
+<h2 id="中转站能接到哪些地方"><a href="#中转站能接到哪些地方" class="headerlink" title="中转站能接到哪些地方"></a>中转站能接到哪些地方</h2><p>拿到中转站的 API 地址和 Key 之后，只要支持自定义 OpenAI 或 Anthropic 兼容协议的工具，基本都能接进去：</p>
+<ul>
+<li><strong>通用桌面对话客户端</strong>：比如 Cherry Studio 这类聚合客户端，填上接口地址和 Key 就能直接开聊、切换模型。</li>
+<li><strong>厂商提供的 Coding CLI</strong>：比如 Codex CLI、Claude Code，把配置文件里的 Base URL 和 Key 指向中转站，就能在终端里按量跑编码任务。</li>
+<li><strong>可高度自定义的 Agent Harness</strong>：像我日常主力使用的 <a href="/2026/09/09/Tools/AI/pi-agent-beyond-the-loop/">Pi Agent</a>（在 <code>models.json</code> 里配置自定义 Provider）和 <a href="/2026/12/01/Tools/AI/deepseek-harness-agent-visibility/">DeepSeek Harness</a>（DSH，通过设置或插件接入兼容模型渠道），同样能把中转站作为模型入口。</li>
+</ul>
+<p>把整条链路拆开看，大概是下面这五层：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">工作任务</span><br><span class="line">   ↓</span><br><span class="line">客户端：Cherry Studio / Codex CLI / Claude Code / Pi / DSH</span><br><span class="line">   ↓</span><br><span class="line">配置管理：CC Switch</span><br><span class="line">   ↓</span><br><span class="line">模型入口：官方服务 / 中转站 API</span><br><span class="line">   ↓</span><br><span class="line">网络连接：本地网络 / 代理工具</span><br></pre></td></tr></table></figure>
 
-<p>客户端负责完成工作，CC Switch 管理不同 provider，中转站提供模型入口，网络连接支撑请求真正到达服务端。</p>
-<p>任何一层出现问题，最后都可能表现为请求失败、响应变慢或任务中断。判断“中转站好不好用”时，不能把其他几层的影响全部算到模型或中转站头上。</p>
-<h2 id="如何发现和筛选中转站"><a href="#如何发现和筛选中转站" class="headerlink" title="如何发现和筛选中转站"></a>如何发现和筛选中转站</h2><p>中转站属于非官方、信息不够透明的中介服务。它的传播方式与机场有些相似：不一定会在国内公开平台大规模宣传，熟人推荐和社群口碑因此成为重要入口。</p>
-<p>我通常会从几类来源发现候选站点：</p>
+<p>分层之后有个很实用的好处：哪天请求突然报错、断流或者变慢，不要一上来就怪模型或中转站，顺着客户端配置、代理节点和中转站状态逐层排查，很快就能定位。</p>
+<h2 id="如何发现和筛选中转站"><a href="#如何发现和筛选中转站" class="headerlink" title="如何发现和筛选中转站"></a>如何发现和筛选中转站</h2><p>中转站属于非官方的中介服务，信息透明度有限，找起来和早期找网络代理有点像——公开大平台很少见，主要靠熟人推荐、社群口碑和第三方监测站。</p>
+<p>我平时主要看这几个渠道：</p>
 <ul>
-<li><strong>熟人或长期用户推荐</strong>：可以了解真实使用过程和近期变化，但对方的需求强度未必与我相同。</li>
-<li><strong>Help AIO 等评测与监测页面</strong>：适合比较价格、模型和近期可用率，也要留意数据口径和更新时间。</li>
-<li><strong>社群讨论</strong>：适合发现故障、售后和临时风控问题，但零散反馈容易受到个别经历影响。</li>
-<li><strong>开源项目赞助位</strong>：CC Switch 等 AI 项目中会出现中转站广告，适合发现候选服务，不等于项目方为其稳定性背书。</li>
-<li><strong>中转站自己的宣传</strong>：可以了解功能和价格，但不能替代外部信息与真实测试。</li>
+<li><strong>熟人或长期用户推荐</strong>：能问到真实的使用体感和最近稳不稳定，但要留意对方的使用强度是不是和你一样（轻度聊天和长时间跑 Coding Agent 对断流的容忍度完全不同）。</li>
+<li>**<a target="_blank" rel="noopener" href="https://www.helpaio.com/transit">Help AIO 评测与监测页面</a>**：适合横向对比价格、支持的模型和近期可用率。</li>
+<li><strong>开源项目赞助位与社群</strong>：像 CC Switch 这类开源工具里偶尔会有赞助展示，社群里也常讨论哪家最近风控或售后慢——用来发现候选站点很方便，但不等于谁替它的稳定性背书。</li>
 </ul>
-<p>广告多不一定代表服务更好，也不能据此断定价格更贵。广告投放只能说明站点愿意花钱获客；这些成本是否以及如何反映在用户价格中，外部很难判断。</p>
-<p>发现候选站点后，我会按下面的顺序测试：</p>
-<ul>
-<li>查看模型、倍率、充值、退款和网络要求；</li>
-<li>优先选择可以小额充值或低成本试用的站点；</li>
-<li>用真实长任务测试速度、断流、扣费记录和售后响应；</li>
-<li>在确认稳定之前，不囤积余额，也不迁移全部工作流；</li>
-<li>定期重新检查，因为中转站状态可能在很短时间内变化。</li>
-</ul>
-<p>价格当然重要，但不应该排在稳定性前面。对普通对话来说，中断可能只是多等一会儿；对需要连续推进任务的人，一次中断可能打断上下文、工具调用和本地工作状态，实际损失远高于省下来的费用。</p>
-<h2 id="我的当前方案：CCTQ"><a href="#我的当前方案：CCTQ" class="headerlink" title="我的当前方案：CCTQ"></a>我的当前方案：CCTQ</h2><ul>
+<p>广告打得多不多、页面好不好看，都不能直接说明底层稳不稳。找到候选站点后，最稳妥的筛选节奏是：<strong>先看清楚模型倍率、最低充值和网络要求 → 小额充值试水 → 直接拿真实的长任务（连续工具调用、长上下文输出）测速度和断流 → 确认顺手前绝不囤大额余额。</strong></p>
+<p>跑长任务时，稳定性永远排在价格前面。普通聊天断了最多重发一次；Agent 跑了一半断流，打断的是整轮工具调用和本地工作状态，省下来的那点差价根本不值。</p>
+<h2 id="我现在在用的方案：CCTQ"><a href="#我现在在用的方案：CCTQ" class="headerlink" title="我现在在用的方案：CCTQ"></a>我现在在用的方案：CCTQ</h2><ul>
 <li><strong>网站地址</strong>：<a target="_blank" rel="noopener" href="https://www.cctq.ai/">https://www.cctq.ai/</a></li>
 <li><strong>发现渠道</strong>：<a target="_blank" rel="noopener" href="https://www.helpaio.com/transit">Help AIO AI 中转站评测</a></li>
-<li><strong>计费方式</strong>：支持小额充值（具体门槛以站点当前页面为准）</li>
 </ul>
-<p>CCTQ 是我从 Help AIO 的评测页面中找到的候选站点。这个选择主要基于两个条件：排名靠前，以及可以用较小金额先试用，而不是一开始就购买高价套餐。</p>
-<p>找到它之前，我使用的中转站频繁中断，于是临时购买了 ChatGPT Plus 作为过渡方案。但在我的使用强度下，Plus 周额度消耗得很快。在额度耗尽之前，我开始寻找更稳定、仍然支持按量使用的替代方案，最后试用了 CCTQ。</p>
-<p>在近期的连续使用中，CCTQ 没有出现影响工作推进的中断。这个样本还不足以证明长期稳定，但已经满足我现阶段的开发需求，因此我把它调整为主力中转站。后续仍然需要观察高峰期速度、长任务表现、模型供应变化、扣费记录和售后响应。</p>
-<p>CCTQ 是我的当前选择，不是对其他读者的购买推荐。中转站的状态变化很快，任何个人体验都只能说明一个时间窗口。</p>
-<h2 id="我对中转站的几个理解"><a href="#我对中转站的几个理解" class="headerlink" title="我对中转站的几个理解"></a>我对中转站的几个理解</h2><h3 id="订阅制依赖平均使用，而按量计费匹配实际需求"><a href="#订阅制依赖平均使用，而按量计费匹配实际需求" class="headerlink" title="订阅制依赖平均使用，而按量计费匹配实际需求"></a>订阅制依赖平均使用，而按量计费匹配实际需求</h3><p>订阅方案通常会根据整体用户的使用分布设计价格。少数用户会接近或触及使用上限，更多用户的实际使用量则低于可用容量；平台通过总体平均使用和额度限制来管理成本。</p>
-<p>这有些像健身房月卡：少数人可以高频到店，但更多人不会每天出现。用户购买的不只是已经发生的消费，也购买了随时可以使用的权利。这个类比只能帮助理解订阅制，不代表 OpenAI 的成本结构与健身房相同，也不能据此判断其具体利润来源。</p>
-<p>中转站把固定订阅重新拆成按量付费。它不保证一定更便宜，却允许阶段性重度用户根据任务强度安排支出。用户获得的是付费弹性，而不是价格保证。</p>
-<h3 id="中转站重新分配了接入风险"><a href="#中转站重新分配了接入风险" class="headerlink" title="中转站重新分配了接入风险"></a>中转站重新分配了接入风险</h3><p>中转站替用户处理支付、上游账号和 API 接入，用户不再直接面对部分官方账号问题。但风险没有消失：上游账号被封、供应渠道变化或中转站停止运营，都会继续传导给最终用户。</p>
-<p>中转站降低了个人接入门槛，却不会替用户承担服务中断或平台消失的损失。小额充值、保留官方账号或备用 provider、定期备份，都是在控制这种风险敞口。</p>
-<h3 id="隐私风险与价格无关"><a href="#隐私风险与价格无关" class="headerlink" title="隐私风险与价格无关"></a>隐私风险与价格无关</h3><p>使用中转站时，最应该先想到的是隐私边界，而不是价格高低。请求会经过中转站服务器，中转站在技术上可能接触 prompt、上传内容和模型响应。即使一个中转站的价格并不特别低，普通用户也很难验证它是否保存日志、如何处理数据，或者是否调用了宣传中的模型。</p>
-<p>价格仍然可以作为辅助观察信号。若某个站点的价格明显低于用户能够理解的上游成本，外部用户很难判断差额究竟来自促销补贴、特殊采购渠道、共享账号、缓存优化、模型替换，还是其他未公开的商业安排。低价不等于一定存在问题，但无法解释的低价不应该只被当作优惠。</p>
-<p>因此，我不会通过中转站处理账号密码、API Key、身份证件、私人聊天记录、未公开商业资料和公司代码。涉及敏感内容时，官方服务、本地模型或经过组织审查的企业方案更合适。</p>
-<h3 id="稳定性是一条完整链路"><a href="#稳定性是一条完整链路" class="headerlink" title="稳定性是一条完整链路"></a>稳定性是一条完整链路</h3><p>如果中转站要求海外网络，一个稳定的梯子会直接影响工作能否连续推进。这里说的稳定，不只是“能打开网页”，还包括：</p>
-<ul>
-<li>长连接不容易中断，Codex 或 Claude Code 运行较长任务时不会频繁断流；</li>
-<li>延迟和丢包处于可接受范围，模型响应不会因为网络抖动变得不可预测；</li>
-<li>切换节点后，访问模型 API、中转站后台和 GitHub 等资源仍然可用；</li>
-<li>不会因为频繁更换出口 IP，让账号或 provider 触发额外风控。</li>
+<p>最开始换到 CCTQ 是因为当时手头另一个中转站频繁断流，我临时开了一个月 ChatGPT Plus 过渡，结果高强度写代码时周额度很快就用完了。在 Help AIO 上翻了一圈，挑中了排名靠前、支持小额试用的 CCTQ。</p>
+<p>从今年 4 月一直用到现在，CCTQ 依然是我日常的主力中转站之一。这大半年的连续使用下来，整体体验都比较流畅，跑 Codex、Pi 这类需要长时间连接的任务时很少因为接口断流卡住。</p>
+<p>当然，中转站属于随时可能变化的第三方服务，任何一家都不建议一次性充太多余额；自己手头保留一个官方渠道或备用站，心里会踏实很多。</p>
+<h2 id="用中转站绕不开的两个前提"><a href="#用中转站绕不开的两个前提" class="headerlink" title="用中转站绕不开的两个前提"></a>用中转站绕不开的两个前提</h2><h3 id="隐私边界与“低价”直觉"><a href="#隐私边界与“低价”直觉" class="headerlink" title="隐私边界与“低价”直觉"></a>隐私边界与“低价”直觉</h3><p>请求经过中转站服务器，技术上对方就能看到你的 Prompt、上传的上下文和模型返回。普通用户很难验证站点是否留存日志、或者底层究竟是怎么采购和路由的。如果某个站点的价格低到明显不符合常规上游成本，更应该多留个心眼。</p>
+<p>所以我自己划了一条很清楚的线：<strong>账号密码、API Key、证件信息、私人聊天记录、未公开的商业或公司代码，一律不走中转站。</strong> 涉及敏感内容时，老老实实用官方服务或本地模型。</p>
+<h3 id="网络稳定性是整条链路的事"><a href="#网络稳定性是整条链路的事" class="headerlink" title="网络稳定性是整条链路的事"></a>网络稳定性是整条链路的事</h3><p>很多海外模型中转站本身也依赖稳定的海外网络环境。跑 Agent 长任务时，网络不只是“能打开网页”就行，更重要的是长连接不断流、延迟别剧烈抖动，以及别因为频繁切换出口 IP 触发额外风控。本地代理不稳时，换再多中转站也很难顺畅。</p>
+<h2 id="用-CC-Switch-管好多个入口"><a href="#用-CC-Switch-管好多个入口" class="headerlink" title="用 CC Switch 管好多个入口"></a>用 CC Switch 管好多个入口</h2><p>不同中转站给的接口地址、Key 和模型命名各不相同，如果每次切换都要去 Codex、Claude Code 或其他工具里手动改配置文件，很快就会改乱。</p>
+<p>我用 <a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch">CC Switch</a> 集中管理各家的 Provider 配置：同时存好官方入口和中转站入口，需要切哪条线点一下就行，不用反复覆盖 Key。它还自带 Session Manager，可以浏览和恢复本地会话记录；如果遇到 Codex 切换 Provider 后旧历史暂时没在列表里显示，还可以配合 <code>codex-provider-sync</code> 处理一下元数据（动手前记得先备份）。</p>
+<h2 id="工具与资源入口"><a href="#工具与资源入口" class="headerlink" title="工具与资源入口"></a>工具与资源入口</h2><ul>
+<li><strong>站点发现与当前主力</strong>：<a target="_blank" rel="noopener" href="https://www.helpaio.com/transit">Help AIO AI 中转站评测</a> · <a target="_blank" rel="noopener" href="https://www.cctq.ai/">CCTQ</a></li>
+<li><strong>Provider 与会话管理</strong>：<a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch">CC Switch</a> · <a target="_blank" rel="noopener" href="https://github.com/Dailin521/codex-provider-sync">codex-provider-sync</a> · <a target="_blank" rel="noopener" href="https://github.com/ccpopy/cc-sessions">cc-sessions</a></li>
+<li><strong>官方资料与扩展</strong>：<a target="_blank" rel="noopener" href="https://developers.openai.com/codex">OpenAI Codex 文档</a> · <a target="_blank" rel="noopener" href="https://developers.openai.com/codex/pricing">OpenAI Codex 订阅定价</a> · <a target="_blank" rel="noopener" href="https://github.com/BigPizzaV3/CodexPlusPlus">Codex++</a></li>
 </ul>
-<p>我在 Help AIO 的排名页面上看到，靠前的一些中转站需要翻墙才能使用国外模型。我推测这可能与站点规避法律和合规风险有关，但这只是推测，不能当作站点官方说明。对使用者来说，更实际的结论是：中转站的可用性和梯子的连接质量是绑定的。梯子不稳定时，换一个中转站未必能解决问题。</p>
-<h2 id="用-CC-Switch-管理-provider"><a href="#用-CC-Switch-管理-provider" class="headerlink" title="用 CC Switch 管理 provider"></a>用 CC Switch 管理 provider</h2><p>不同中转站会提供不同的 API 地址、Key、模型名和兼容方式。手动修改 Codex、Claude Code、Gemini CLI 等工具的配置，很容易改错或忘记原来的设置。</p>
-<p><code>CC Switch</code> 可以集中管理多个 provider。比较实用的做法是同时保存一个官方 provider 和一个中转站 provider，需要时切换配置，而不是反复手动修改 API 地址和 Key。</p>
-<p>CC Switch 也提供 Session Manager，可以浏览、搜索和恢复支持的本地会话来源。因此，切换 provider 不等于本地会话文件自动消失。至于某个会话是否会直接出现在 Codex App 的默认列表里，还取决于 Codex 本地状态和当前版本；遇到不可见的情况，仍然可以使用 <code>codex-provider-sync</code> 等工具处理 metadata，操作前先备份。</p>
-<p>CC Switch 解决的是配置管理和本地会话入口问题。它不能判断一个中转站是否可靠，也不能保证站点实际调用的模型和宣传一致。</p>
-<h2 id="工具与资源入口"><a href="#工具与资源入口" class="headerlink" title="工具与资源入口"></a>工具与资源入口</h2><h3 id="站点发现与当前方案"><a href="#站点发现与当前方案" class="headerlink" title="站点发现与当前方案"></a>站点发现与当前方案</h3><ul>
-<li><strong>Help AIO AI 中转站评测</strong>：<a target="_blank" rel="noopener" href="https://www.helpaio.com/transit">https://www.helpaio.com/transit</a>：查看站点排名、模型比价和可用性监测，适合用于筛选候选站点。</li>
-<li><strong>CCTQ</strong>：<a target="_blank" rel="noopener" href="https://www.cctq.ai/">https://www.cctq.ai/</a>：我目前使用的主力中转站。</li>
-</ul>
-<h3 id="Provider-与会话管理"><a href="#Provider-与会话管理" class="headerlink" title="Provider 与会话管理"></a>Provider 与会话管理</h3><ul>
-<li><strong>CC Switch</strong>：<a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch">https://github.com/farion1231/cc-switch</a>：管理 provider、会话和相关工具配置。</li>
-<li><strong>codex-provider-sync</strong>：<a target="_blank" rel="noopener" href="https://github.com/Dailin521/codex-provider-sync">https://github.com/Dailin521/codex-provider-sync</a>：处理 Codex 切换 provider 后的历史会话显示问题。</li>
-<li><strong>cc-sessions</strong>：<a target="_blank" rel="noopener" href="https://github.com/ccpopy/cc-sessions">https://github.com/ccpopy/cc-sessions</a>：进行 Codex &#x2F; Claude 会话备份、修复、导出和统计。</li>
-</ul>
-<h3 id="官方资料与扩展工具"><a href="#官方资料与扩展工具" class="headerlink" title="官方资料与扩展工具"></a>官方资料与扩展工具</h3><ul>
-<li><strong>OpenAI Codex Pricing</strong>：<a target="_blank" rel="noopener" href="https://developers.openai.com/codex/pricing">https://developers.openai.com/codex/pricing</a>：查看 Plus、Pro 等计划当前的 Codex 定位和使用说明。</li>
-<li><strong>OpenAI Codex 文档</strong>：<a target="_blank" rel="noopener" href="https://developers.openai.com/codex">https://developers.openai.com/codex</a>：了解官方 Codex 产品和使用方式。</li>
-<li>**Codex++**：<a target="_blank" rel="noopener" href="https://github.com/BigPizzaV3/CodexPlusPlus">https://github.com/BigPizzaV3/CodexPlusPlus</a>：增强 Codex App 的部分 API 模式和会话能力。</li>
-</ul>
-<h2 id="当前结论"><a href="#当前结论" class="headerlink" title="当前结论"></a>当前结论</h2><p>中转站适合两类需求：一类是难以直接完成海外支付和账号维护的用户，另一类是短期使用强度超过 Plus、但不希望为更高档订阅持续付费的阶段性重度用户。</p>
-<p>它提供了更低的接入门槛和更灵活的付费方式，同时也把稳定性、网络、隐私、上游来源和运营信用风险带进了工作流。选择中转站时，价格只是一个变量，更重要的是整条链路能否让工作持续推进，以及自己是否能够承受其中的不确定性。</p>
 
   </div>
   
@@ -2758,10 +2727,10 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     <div class='new-meta-box'>
       
         
-          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-08-22T21:27:59+08:00">
+          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-01T12:38:00+08:00">
   <a class='notlink'>
     <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
-    <p>更新于：2026年8月22日</p>
+    <p>更新于：2026年12月1日</p>
   </a>
 </div>
 
@@ -2885,7 +2854,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
           <li><a class="flat-box child"
             title="/categories/Tools/AI/" href="/categories/Tools/AI/"
             active-action="action-categoriesToolsAI"
-            ><div class='name'>AI</div><div class='badge'>(3)</div></a></li>
+            ><div class='name'>AI</div><div class='badge'>(4)</div></a></li>
         
           <li><a class="flat-box child"
             title="/categories/Tools/Markdown/" href="/categories/Tools/Markdown/"
@@ -2957,7 +2926,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 
 
     <div class='content'>
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9B%BD%E5%86%85%E7%94%A8%E6%88%B7%E4%BC%9A%E9%80%89%E6%8B%A9%E4%B8%AD%E8%BD%AC%E7%AB%99"><span class="toc-number">1.</span> <span class="toc-text">为什么国内用户会选择中转站</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%99%8D%E4%BD%8E%E6%94%AF%E4%BB%98%E5%92%8C%E8%B4%A6%E5%8F%B7%E9%97%A8%E6%A7%9B"><span class="toc-number">1.1.</span> <span class="toc-text">降低支付和账号门槛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A1%AB%E8%A1%A5%E8%AE%A2%E9%98%85%E5%A5%97%E9%A4%90%E4%B9%8B%E9%97%B4%E7%9A%84%E7%A9%BA%E9%9A%99"><span class="toc-number">1.2.</span> <span class="toc-text">填补订阅套餐之间的空隙</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AD%E8%BD%AC%E7%AB%99%E5%A4%84%E5%9C%A8%E5%B7%A5%E5%85%B7%E9%93%BE%E7%9A%84%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-number">2.</span> <span class="toc-text">中转站处在工具链的哪一层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%8F%91%E7%8E%B0%E5%92%8C%E7%AD%9B%E9%80%89%E4%B8%AD%E8%BD%AC%E7%AB%99"><span class="toc-number">3.</span> <span class="toc-text">如何发现和筛选中转站</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E7%9A%84%E5%BD%93%E5%89%8D%E6%96%B9%E6%A1%88%EF%BC%9ACCTQ"><span class="toc-number">4.</span> <span class="toc-text">我的当前方案：CCTQ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E5%AF%B9%E4%B8%AD%E8%BD%AC%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%90%86%E8%A7%A3"><span class="toc-number">5.</span> <span class="toc-text">我对中转站的几个理解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%A2%E9%98%85%E5%88%B6%E4%BE%9D%E8%B5%96%E5%B9%B3%E5%9D%87%E4%BD%BF%E7%94%A8%EF%BC%8C%E8%80%8C%E6%8C%89%E9%87%8F%E8%AE%A1%E8%B4%B9%E5%8C%B9%E9%85%8D%E5%AE%9E%E9%99%85%E9%9C%80%E6%B1%82"><span class="toc-number">5.1.</span> <span class="toc-text">订阅制依赖平均使用，而按量计费匹配实际需求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%AD%E8%BD%AC%E7%AB%99%E9%87%8D%E6%96%B0%E5%88%86%E9%85%8D%E4%BA%86%E6%8E%A5%E5%85%A5%E9%A3%8E%E9%99%A9"><span class="toc-number">5.2.</span> <span class="toc-text">中转站重新分配了接入风险</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9A%90%E7%A7%81%E9%A3%8E%E9%99%A9%E4%B8%8E%E4%BB%B7%E6%A0%BC%E6%97%A0%E5%85%B3"><span class="toc-number">5.3.</span> <span class="toc-text">隐私风险与价格无关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%98%AF%E4%B8%80%E6%9D%A1%E5%AE%8C%E6%95%B4%E9%93%BE%E8%B7%AF"><span class="toc-number">5.4.</span> <span class="toc-text">稳定性是一条完整链路</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-CC-Switch-%E7%AE%A1%E7%90%86-provider"><span class="toc-number">6.</span> <span class="toc-text">用 CC Switch 管理 provider</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%B5%84%E6%BA%90%E5%85%A5%E5%8F%A3"><span class="toc-number">7.</span> <span class="toc-text">工具与资源入口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AB%99%E7%82%B9%E5%8F%91%E7%8E%B0%E4%B8%8E%E5%BD%93%E5%89%8D%E6%96%B9%E6%A1%88"><span class="toc-number">7.1.</span> <span class="toc-text">站点发现与当前方案</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Provider-%E4%B8%8E%E4%BC%9A%E8%AF%9D%E7%AE%A1%E7%90%86"><span class="toc-number">7.2.</span> <span class="toc-text">Provider 与会话管理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%98%E6%96%B9%E8%B5%84%E6%96%99%E4%B8%8E%E6%89%A9%E5%B1%95%E5%B7%A5%E5%85%B7"><span class="toc-number">7.3.</span> <span class="toc-text">官方资料与扩展工具</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%93%E5%89%8D%E7%BB%93%E8%AE%BA"><span class="toc-number">8.</span> <span class="toc-text">当前结论</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E9%9C%80%E8%A6%81%E4%B8%AD%E8%BD%AC%E7%AB%99"><span class="toc-number">1.</span> <span class="toc-text">为什么会需要中转站</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%95%E5%BC%80%E6%94%AF%E4%BB%98%E5%92%8C%E8%B4%A6%E5%8F%B7%E7%BB%B4%E6%8A%A4%E7%9A%84%E9%BA%BB%E7%83%A6"><span class="toc-number">1.1.</span> <span class="toc-text">绕开支付和账号维护的麻烦</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A1%AB%E8%A1%A5%E8%AE%A2%E9%98%85%E5%A5%97%E9%A4%90%E4%B9%8B%E9%97%B4%E7%9A%84%E7%A9%BA%E9%9A%99"><span class="toc-number">1.2.</span> <span class="toc-text">填补订阅套餐之间的空隙</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AD%E8%BD%AC%E7%AB%99%E8%83%BD%E6%8E%A5%E5%88%B0%E5%93%AA%E4%BA%9B%E5%9C%B0%E6%96%B9"><span class="toc-number">2.</span> <span class="toc-text">中转站能接到哪些地方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%8F%91%E7%8E%B0%E5%92%8C%E7%AD%9B%E9%80%89%E4%B8%AD%E8%BD%AC%E7%AB%99"><span class="toc-number">3.</span> <span class="toc-text">如何发现和筛选中转站</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E7%8E%B0%E5%9C%A8%E5%9C%A8%E7%94%A8%E7%9A%84%E6%96%B9%E6%A1%88%EF%BC%9ACCTQ"><span class="toc-number">4.</span> <span class="toc-text">我现在在用的方案：CCTQ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%AD%E8%BD%AC%E7%AB%99%E7%BB%95%E4%B8%8D%E5%BC%80%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%89%8D%E6%8F%90"><span class="toc-number">5.</span> <span class="toc-text">用中转站绕不开的两个前提</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9A%90%E7%A7%81%E8%BE%B9%E7%95%8C%E4%B8%8E%E2%80%9C%E4%BD%8E%E4%BB%B7%E2%80%9D%E7%9B%B4%E8%A7%89"><span class="toc-number">5.1.</span> <span class="toc-text">隐私边界与“低价”直觉</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%98%AF%E6%95%B4%E6%9D%A1%E9%93%BE%E8%B7%AF%E7%9A%84%E4%BA%8B"><span class="toc-number">5.2.</span> <span class="toc-text">网络稳定性是整条链路的事</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-CC-Switch-%E7%AE%A1%E5%A5%BD%E5%A4%9A%E4%B8%AA%E5%85%A5%E5%8F%A3"><span class="toc-number">6.</span> <span class="toc-text">用 CC Switch 管好多个入口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%B5%84%E6%BA%90%E5%85%A5%E5%8F%A3"><span class="toc-number">7.</span> <span class="toc-text">工具与资源入口</span></a></li></ol>
     </div>
   </section>
 
@@ -3810,7 +3779,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 
 
   <script>
-  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp"];
+  let imgs = ["https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/013.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/051.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/034.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/044.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/019.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/018.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/037.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/022.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/003.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/057.jpg","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/048.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/054.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/055.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/016.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/050.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/011.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/045.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/009.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/052.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/021.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/027.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/028.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/002.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/046.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/001.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/047.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/010.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/033.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/004.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/020.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/032.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/023.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/025.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/038.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/043.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/041.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/024.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/026.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/030.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/035.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/012.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/017.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/049.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/008.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/005.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/042.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/039.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/007.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/014.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/053.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/056.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/036.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/006.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/031.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/015.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/029.webp","https://gcore.jsdelivr.net/gh/HenryK39B5/Blogverse@master/img/040.webp"];
   let index = 0;
   let IntervalParallax = null;
 
@@ -4037,7 +4006,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Tools/","name":"Tools"}},{"@type":"ListItem","position":3,"item":{"@id":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/","name":"AI 中转站使用笔记"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"AI 中转站使用笔记","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/","wordCount":0,"datePublished":"2026-04-22T07:50:54.000Z","dateModified":"2026-08-22T13:27:59.349Z","articleSection":"Tools","keywords":"AI 工具,vibe-coding,OpenAI,Claude,API,中转站,Codex","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","sameAs":["https://github.com/volantis-x"],"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://henryk39b5.github.io/","name":"Henry's Cabin"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Tools/","name":"Tools"}},{"@type":"ListItem","position":2,"item":{"@id":"https://henryk39b5.github.io/categories/Tools/AI/","name":"AI"}},{"@type":"ListItem","position":3,"item":{"@id":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/","name":"AI 中转站使用笔记"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","keywords":null,"description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。"},"publisher":{"@type":"Organization","name":"Henry's Cabin","url":"https://henryk39b5.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://henryk39b5.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"AI 中转站使用笔记","description":"Henry 的个人博客，记录 AI 工具、开发实践、写作、阅读与生活中的思考。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/"},"author":{"@type":"Person","name":"Henry","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://henryk39b5.github.io/"},"publisher":{"@type":"Organization","name":"Henry's Cabin","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://henryk39b5.github.io/2026/04/22/Tools/AI/ai-relay-notes/","wordCount":0,"datePublished":"2026-04-22T07:50:54.000Z","dateModified":"2026-12-01T04:38:00.000Z","articleSection":"Tools","keywords":"AI 工具,vibe-coding,OpenAI,Claude,API,中转站,Codex","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1654736714924/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
